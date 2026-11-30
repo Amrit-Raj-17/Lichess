@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1796014841482,
+    "lastUpdated": 1796056822839,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -8,15 +8,15 @@ const profiles = {
         "ultraBullet": {
           "games": 364,
           "rating": 1417,
-          "rd": 132,
+          "rd": 133,
           "prog": -10,
           "prov": true
         },
         "bullet": {
-          "games": 8169,
-          "rating": 1994,
+          "games": 8170,
+          "rating": 1987,
           "rd": 47,
-          "prog": 8
+          "prog": -6
         },
         "blitz": {
           "games": 2515,
@@ -129,18 +129,18 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1795886496875,
+      "seenAt": 1796039006059,
       "playTime": {
-        "total": 3520668,
+        "total": 3522510,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
       "count": {
-        "all": 15196,
-        "rated": 12270,
+        "all": 15200,
+        "rated": 12271,
         "draw": 625,
-        "loss": 5881,
-        "win": 8690,
+        "loss": 5883,
+        "win": 8692,
         "bookmark": 26,
         "playing": 0,
         "import": 9,
@@ -149,7 +149,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1796014841590,
+    "lastUpdated": 1796056823030,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -218,7 +218,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1796014841700,
+    "lastUpdated": 1796056823216,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -317,7 +317,7 @@ const profiles = {
         "puzzle": {
           "games": 4,
           "rating": 1965,
-          "rd": 319,
+          "rd": 320,
           "prog": 0,
           "prov": true
         }
@@ -347,7 +347,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1796014841834,
+    "lastUpdated": 1796056823471,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -456,7 +456,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1796014841940,
+    "lastUpdated": 1796056823664,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
@@ -464,7 +464,7 @@ const profiles = {
         "ultraBullet": {
           "games": 120,
           "rating": 1181,
-          "rd": 309,
+          "rd": 310,
           "prog": 26,
           "prov": true
         },
