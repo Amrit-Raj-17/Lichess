@@ -1,7 +1,97 @@
 const data = {
   "Heal_Potion": {
-    "lastUpdated": 1796109925469,
+    "lastUpdated": 1796188280717,
     "games": [
+      {
+        "id": "sswbgZTF",
+        "rating": 1997,
+        "ratingDiff": 5,
+        "result": "win",
+        "rated": true,
+        "status": "outoftime",
+        "color": "white",
+        "moves": "d4 e6 Nf3 d5 e3 Nf6 c4 Be7 Nc3 dxc4 Bxc4 c5 Bb3 cxd4 exd4 Nc6 O-O a6 Be3 Bd7 Re1 O-O Rc1 b5 Bc2 b4 Ne2 b3 Bb1 bxa2 Bxa2 Nb4 Bb1 a5 Bd2 Nfd5 Bc3 Nxc3 Nxc3 g6 Ne5 Bf6 Ng4 Bg7 Ne5 Rc8 Qf3 Qe7 Red1 Bc6 Nxc6 Nxc6 Ne4 Nb4 Nc5 Rfd8 Nb3 Rxc1 Rxc1 Bxd4 Nxd4 Rxd4 h3 Rd8 Qa3 Qb7 Qxa5 Rd2 b3 Kg7 Qa1+ Kg8 Qc3",
+        "timestamp": 1796143431681,
+        "oppN": "luapklette",
+        "oppR": 1978,
+        "type": "bullet",
+        "clock": "1+0"
+      },
+      {
+        "id": "bnvOXPMH",
+        "rating": 2002,
+        "ratingDiff": -5,
+        "result": "loss",
+        "rated": true,
+        "status": "outoftime",
+        "color": "black",
+        "moves": "b3 c5 Bb2 e6 d3 d5 Nd2 Nf6 g3 Nc6 Bg2 Be7 f4 O-O e4 dxe4 dxe4 b6 Ngf3 Bb7 Qe2 Rc8 O-O-O Qc7 h3 Rfd8 Ne5 Nxe5 Bxe5 Bd6 Nc4 Bxe5 Nxe5 Rxd1+ Rxd1 Rd8 g4 Rxd1+ Kxd1 Qd6+ Qd3 Qd4 Qxd4 cxd4 f5 exf5 gxf5 Bxe4 Bxe4 Nxe4 Ke1 f6 Nc6 a6 a4 Ng3 Nxd4 Kf7 Kf2 Ne4+ Ke3 Ng5 h4 Nh3 Nc6 g6 fxg6+ hxg6 Nb8 a5 Nd7 Ke6 Nxb6 f5 Nc4 Kd5 Nxa5 f4+ Kf3 Ke5 Nc4+ Kf5 a5 Ng1+ Kg2 Ne2 a6 Nd4 a7 Nc6 a8=Q Ne5 Nxe5 Kxe5 Qf3 g5 h5 Kf5 h6 Kg6 Qg4 Kh7 Qxg5 f3+ Kxf3",
+        "timestamp": 1796124934096,
+        "oppN": "KinoLogist",
+        "oppR": 2058,
+        "type": "bullet",
+        "clock": "1+0"
+      },
+      {
+        "id": "oS52hyaW",
+        "rating": 2006,
+        "ratingDiff": -4,
+        "result": "loss",
+        "rated": true,
+        "status": "outoftime",
+        "color": "white",
+        "moves": "d4 d5 Nf3 Nf6 e3 Nc6 c4 Bg4 Nc3 dxc4 Bxc4 e6 O-O Bb4 a3 Bxc3 bxc3 O-O Re1 Re8 Be2 h6 Bb2 Qd7 Ne5 Bxe2 Nxd7 Bxd1 Nxf6+ gxf6 Raxd1 Kg7 c4 Rad8 h3 Na5 c5 Nc4 Bc1 b6 cxb6 cxb6 Rd3 Rc8 d5 e5 Red1 Nd6 f4 Rc4 fxe5 fxe5 Bb2 f6 Kf2 Rc2+ R1d2 Ne4+ Ke2 Nxd2 Rxd2 Rxd2+ Kxd2 Kg6 e4 Kg5 Ke3 Rc8 g3 Rc2 Ba1 Ra2 Bc3 Rxa3 Kd3 b5 d6 Ra6 Bb4 Rb6",
+        "timestamp": 1796119543025,
+        "oppN": "InterEugene",
+        "oppR": 2085,
+        "type": "bullet",
+        "clock": "1+0"
+      },
+      {
+        "id": "gDl00VBb",
+        "rating": 2007,
+        "ratingDiff": -1,
+        "result": "draw",
+        "rated": true,
+        "status": "outoftime",
+        "color": "white",
+        "moves": "d4 e6 Nf3 d5 e3 Nf6 c4 Be7 Nc3 O-O cxd5 Nxd5 Bd3 b6 O-O Bb7 e4 Nf6 Re1 c5 dxc5 Bxc5 Bg5 Be7 e5 Nd5 Nxd5 Bxg5 Nxg5 Qxd5 Be4 Qxd1 Raxd1 Bxe4 Nxe4 Nc6 a3 Nxe5 Nd6 Nc6 h3 Rfd8 Nb7 Rxd1 Rxd1 Rb8 Nd6 Rd8 Kf1 Ne7 Ke2 Nf5 Nxf5 Rxd1 Ne7+ Kf8 Ng6+ hxg6 Kxd1 Ke7 Kc2 Kd6 Kd3 Kd5 f3 f5 g4 e5 gxf5 gxf5 b3 e4+ fxe4+ fxe4+ Ke3 Ke5 a4 a5 h4 g6 Ke2 Kf4 Kf2 e3+ Ke2 Ke4 Kf1 Kd3 Ke1 Kc3 Ke2 Kxb3 Kxe3 Kxa4 Kf4 Kb4 Kg5 a4 Kxg6 a3 h5 a2 h6 a1=Q h7 Qh1 Kg7 Qxh7+ Kxh7 Kc4 Kg6 b5 Kf7 b4 Ke6 b3 Kf6 b2 Ke5 b1=Q Ke6 Qd3 Kf6 Qd5 Ke7 Kc5 Kf6 Kc6 Ke7 Qd6+ Kf7 Kd7 Kg7 Qe6 Kf8",
+        "timestamp": 1796119377933,
+        "oppN": "AlexeyLeo",
+        "oppR": 2009,
+        "type": "bullet",
+        "clock": "1+0"
+      },
+      {
+        "id": "103rFP0U",
+        "rating": 2000,
+        "ratingDiff": 7,
+        "result": "win",
+        "rated": true,
+        "status": "outoftime",
+        "color": "black",
+        "moves": "e4 c5 Nc3 e6 f4 d5 exd5 exd5 d4 Nc6 Nf3 Nf6 Bb5 cxd4 Nxd4 Bd7 O-O Bc5 Re1+ Ne7 Be3 Bxd4 Qxd4 O-O Bxd7 Qxd7 Rad1 Rad8 Rd3 Nc6 Qa4 Rfe8 Bf2 Qg4 Rg3 Qf5 Rxe8+ Rxe8 Qb5 Qxf4 Nxd5 Qc1+ Qf1 Qxf1+ Kxf1 Nxd5 Rd3 Nb6 Bxb6 axb6 Rb3 Na5 Rxb6 h6 Rb5 Nc4 Rxb7 Ra8 a3 Ne3+ Ke2 Nxc2 Kd3 Ne1+ Kc4 Nxg2 b4 Nf4 Kb3 Ne6 b5 g5 Re7 Kf8 Rd7 Rb8 Rd1 Rxb5+ Ka4 Rb8 Rb1 Ra8+ Kb3 Ke7 Ka2 Kf6 Rb5 Ra7 Rf5+ Kxf5 a4 Kg4 Kb3 Kh3 Kc2 Kxh2 Kd3 Kg3 Ke4 Rxa4+ Kd5 Rf4 Kd6 h5 Ke7 h4 Ke8 h3 Kd7 h2 Ke7 h1=Q Kd6 Qh4 Kd7 Qh6",
+        "timestamp": 1796119215455,
+        "oppN": "Abscissa24",
+        "oppR": 2018,
+        "type": "bullet",
+        "clock": "1+0"
+      },
+      {
+        "id": "2oTB8Qi1",
+        "rating": 1993,
+        "ratingDiff": 7,
+        "result": "win",
+        "rated": true,
+        "status": "outoftime",
+        "color": "black",
+        "moves": "Nf3 c5 d3 e6 Nbd2 d5 e4 Nf6 g3 dxe4 dxe4 Nc6 Bg2 Be7 c3 O-O Qe2 b6 a4 Bb7 O-O Re8 Nc4 Bf8 Rd1 Qc7 Bf4 e5 Bg5 Nd7 Nh4 h6 Be3 Nf6 Nf5 Rad8 h4 Rxd1+ Rxd1 Rd8 Bc1 Rxd1+ Qxd1 Ne7 Nxe7+ Bxe7 Qe2 Qd7 Ne3 Qxa4 Nd5 Bxd5 exd5 e4 Bf4 Bd8 d6 Qd7 Be5 Ne8 Qd2 Bf6 Bf4 e3 fxe3 Qe6",
+        "timestamp": 1796119094526,
+        "oppN": "Lupo01",
+        "oppR": 1995,
+        "type": "bullet",
+        "clock": "1+0"
+      },
       {
         "id": "hCe7dOM2",
         "rating": 1987,
@@ -225067,7 +225157,7 @@ const data = {
     ]
   },
   "blitz_slayer": {
-    "lastUpdated": 1796109933582,
+    "lastUpdated": 1796188288841,
     "games": [
       {
         "id": "0YIA25Ey",
@@ -228356,7 +228446,7 @@ const data = {
     ]
   },
   "power_factor": {
-    "lastUpdated": 1796109941702,
+    "lastUpdated": 1796188296966,
     "games": [
       {
         "id": "vVvIWs3m",
@@ -254887,7 +254977,7 @@ const data = {
     ]
   },
   "satrit": {
-    "lastUpdated": 1796109949837,
+    "lastUpdated": 1796188305099,
     "games": [
       {
         "id": "tMK9TnsT",
@@ -293171,7 +293261,7 @@ const data = {
     ]
   },
   "penguin_d4c4": {
-    "lastUpdated": 1796109957951,
+    "lastUpdated": 1796188313238,
     "games": [
       {
         "id": "zWtVNgP0",
