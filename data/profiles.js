@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1796188313680,
+    "lastUpdated": 1796277178318,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -13,21 +13,21 @@ const profiles = {
           "prov": true
         },
         "bullet": {
-          "games": 8177,
-          "rating": 2002,
+          "games": 8184,
+          "rating": 2033,
           "rd": 45,
-          "prog": -4
+          "prog": 26
         },
         "blitz": {
-          "games": 2515,
-          "rating": 1749,
-          "rd": 71,
-          "prog": -27
+          "games": 2519,
+          "rating": 1777,
+          "rd": 66,
+          "prog": 1
         },
         "rapid": {
           "games": 628,
           "rating": 1895,
-          "rd": 79,
+          "rd": 80,
           "prog": 10
         },
         "classical": {
@@ -47,7 +47,7 @@ const profiles = {
         "chess960": {
           "games": 31,
           "rating": 1800,
-          "rd": 174,
+          "rd": 175,
           "prog": 343,
           "prov": true
         },
@@ -129,18 +129,18 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1796143427231,
+      "seenAt": 1796272567358,
       "playTime": {
-        "total": 3523428,
+        "total": 3525261,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
       "count": {
-        "all": 15207,
-        "rated": 12278,
+        "all": 15218,
+        "rated": 12289,
         "draw": 626,
-        "loss": 5885,
-        "win": 8696,
+        "loss": 5887,
+        "win": 8705,
         "bookmark": 26,
         "playing": 0,
         "import": 9,
@@ -149,7 +149,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1796188313843,
+    "lastUpdated": 1796277178456,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -218,7 +218,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1796188314008,
+    "lastUpdated": 1796277178587,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -275,14 +275,14 @@ const profiles = {
         "threeCheck": {
           "games": 10,
           "rating": 1185,
-          "rd": 283,
+          "rd": 284,
           "prog": 0,
           "prov": true
         },
         "antichess": {
           "games": 10,
           "rating": 1439,
-          "rd": 255,
+          "rd": 256,
           "prog": 0,
           "prov": true
         },
@@ -347,7 +347,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1796188314197,
+    "lastUpdated": 1796277178735,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -369,7 +369,7 @@ const profiles = {
         "blitz": {
           "games": 414,
           "rating": 1792,
-          "rd": 152,
+          "rd": 153,
           "prog": -22,
           "prov": true
         },
@@ -456,7 +456,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1796188314388,
+    "lastUpdated": 1796277178968,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
@@ -534,7 +534,7 @@ const profiles = {
         "atomic": {
           "games": 20,
           "rating": 1222,
-          "rd": 328,
+          "rd": 329,
           "prog": 8,
           "prov": true
         },
