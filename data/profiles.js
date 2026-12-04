@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1796277178318,
+    "lastUpdated": 1796366030023,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -13,10 +13,10 @@ const profiles = {
           "prov": true
         },
         "bullet": {
-          "games": 8184,
-          "rating": 2033,
+          "games": 8185,
+          "rating": 2027,
           "rd": 45,
-          "prog": 26
+          "prog": 21
         },
         "blitz": {
           "games": 2519,
@@ -54,7 +54,7 @@ const profiles = {
         "kingOfTheHill": {
           "games": 8,
           "rating": 1689,
-          "rd": 263,
+          "rd": 264,
           "prog": 0,
           "prov": true
         },
@@ -129,18 +129,18 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1796272567358,
+      "seenAt": 1796359392986,
       "playTime": {
-        "total": 3525261,
+        "total": 3525536,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
       "count": {
-        "all": 15218,
-        "rated": 12289,
+        "all": 15220,
+        "rated": 12290,
         "draw": 626,
-        "loss": 5887,
-        "win": 8705,
+        "loss": 5888,
+        "win": 8706,
         "bookmark": 26,
         "playing": 0,
         "import": 9,
@@ -149,7 +149,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1796277178456,
+    "lastUpdated": 1796366030133,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -218,7 +218,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1796277178587,
+    "lastUpdated": 1796366030250,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -233,7 +233,7 @@ const profiles = {
         "bullet": {
           "games": 873,
           "rating": 2044,
-          "rd": 159,
+          "rd": 160,
           "prog": -21,
           "prov": true
         },
@@ -303,7 +303,7 @@ const profiles = {
         "racingKings": {
           "games": 1,
           "rating": 1287,
-          "rd": 369,
+          "rd": 370,
           "prog": 0,
           "prov": true
         },
@@ -347,7 +347,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1796277178735,
+    "lastUpdated": 1796366030379,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -411,7 +411,7 @@ const profiles = {
         "racingKings": {
           "games": 1,
           "rating": 1177,
-          "rd": 489,
+          "rd": 490,
           "prog": 0,
           "prov": true
         },
@@ -456,7 +456,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1796277178968,
+    "lastUpdated": 1796366030489,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
