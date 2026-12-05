@@ -1,242 +1,403 @@
-<html>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 
 <head>
-    <title>OHLC</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rating OHLC · Lichess Dashboard</title>
+
+    <script>
+        try { document.documentElement.setAttribute('data-theme', localStorage.getItem('lichess-dash-theme') || 'dark'); } catch (e) { }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .ohlc-stats { grid-template-columns: repeat(6, 1fr); }
+        .chart-card .card-head { padding-bottom: 4px; }
+        #chartDiv { height: 560px; margin: 6px 8px 4px; }
+        .legend {
+            display: flex; gap: 18px; flex-wrap: wrap; align-items: center;
+            padding: 0 20px 14px; font-size: 11px; color: var(--text3);
+        }
+        .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+        .legend .up { background: var(--win); }
+        .legend .down { background: var(--loss); }
+        .legend .vol { background: linear-gradient(90deg, var(--win) 50%, var(--loss) 50%); opacity: .5; }
+        .legend .hint { margin-left: auto; }
+        .ohlc-empty { height: 560px; display: none; align-items: center; justify-content: center; color: var(--text3); }
+        .ohlc-empty.show { display: flex; }
+        @media (max-width: 1100px) { .ohlc-stats { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 760px) {
+            .ohlc-stats { grid-template-columns: repeat(2, 1fr); }
+            #chartDiv, .ohlc-empty { height: 420px; }
+            .legend .hint { margin-left: 0; }
+        }
+    </style>
 
     <script src="data/data.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
     <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
     <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
-    <script src="https://cdn.amcharts.com/lib/5/stock.js"></script>
     <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
 </head>
 
 <body>
-    <div class="ohlc-app">
+    <div class="app">
 
-        <div class="ohlc-header">
-            <h1>♟ Rating OHLC</h1>
-            <p>Daily rating candlestick analytics</p>
-        </div>
-
-        <div class="stats-row">
-            <div class="stat-card">
-                <div class="label">Current</div>
-                <div class="value" id="currentRating">-</div>
+        <!-- ── Header ── -->
+        <header class="header">
+            <div class="header-top">
+                <div>
+                    <div class="logo"><span class="logo-icon">♞</span>lichess<span>.</span>dash <span class="section-sub" style="margin-left:4px">/ ohlc</span></div>
+                    <div class="last-updated" id="lastUpdated">—</div>
+                </div>
+                <div class="header-right">
+                    <a class="nav-link" href="index.html">← Dashboard</a>
+                    <select class="select" id="userName" aria-label="Player">
+                        <option value="Heal_Potion" selected>Heal Potion</option>
+                        <option value="blitz_slayer">Blitz Slayer</option>
+                        <option value="power_factor">Power Factor</option>
+                        <option value="satrit">Satrit</option>
+                        <option value="penguin_d4c4">Penguin D4C4</option>
+                    </select>
+                    <button class="icon-btn" id="themeToggle" title="Toggle theme">☀</button>
+                </div>
             </div>
+            <nav class="variant-selector" id="variantSelector"></nav>
+        </header>
 
-            <div class="stat-card">
-                <div class="label">High</div>
-                <div class="value" id="highestRating">-</div>
+        <!-- ── Stats ── -->
+        <section class="stats-bar ohlc-stats" id="statsBar"></section>
+
+        <!-- ── Candles ── -->
+        <section class="card chart-card">
+            <div class="card-head">
+                <div class="section-title">Rating candles <span class="section-sub" id="chartSub"></span></div>
+                <div class="controls">
+                    <div class="seg" id="rangeToggle">
+                        <button data-range="30">1M</button>
+                        <button data-range="90" class="active">3M</button>
+                        <button data-range="180">6M</button>
+                        <button data-range="365">1Y</button>
+                        <button data-range="0">All</button>
+                    </div>
+                    <div class="seg" id="periodToggle">
+                        <button data-period="day" class="active">Day</button>
+                        <button data-period="week">Week</button>
+                        <button data-period="month">Month</button>
+                    </div>
+                </div>
             </div>
-
-            <div class="stat-card">
-                <div class="label">Low</div>
-                <div class="value" id="lowestRating">-</div>
+            <div id="chartDiv"></div>
+            <div class="ohlc-empty" id="chartEmpty">No games recorded for this variant</div>
+            <div class="legend">
+                <span><i class="up"></i>Rating up</span>
+                <span><i class="down"></i>Rating down</span>
+                <span><i class="vol"></i>Bars at the bottom: games played</span>
+                <span class="hint">Scroll to zoom · drag to pan</span>
             </div>
-
-            <div class="stat-card">
-                <div class="label">Days</div>
-                <div class="value" id="totalDays">-</div>
-            </div>
-        </div>
-
-        <div class="controls">
-            <select id="userName">
-                <option value="Heal_Potion">Heal Potion</option>
-                <option value="blitz_slayer">Blitz Slayer</option>
-                <option value="power_factor">Power Factor</option>
-                <option value="satrit">Satrit</option>
-                <option value="penguin_d4c4">Penguin D4C4</option>
-            </select>
-
-            <select id="variant">
-                <option value="bullet">Bullet</option>
-                <option value="blitz">Blitz</option>
-                <option value="rapid">Rapid</option>
-                <option value="classical">Classical</option>
-                <option value="correspondence">Correspondence</option>
-            </select>
-        </div>
-
-        <div id="chartDiv"></div>
+        </section>
 
     </div>
-</body>
-<script>
-    var globalRoot = -1;
-    drawChart();
 
-    document.getElementById('userName').addEventListener('change', (e) => {
-        drawChart();
-    })
-    document.getElementById('variant').addEventListener('change', (e) => {
-        drawChart();
-    })
+    <script>
+        (function () {
 
-    function convertToOHLC() {
-        const grouped = {};
+            const VARIANTS = [
+                'ultraBullet', 'bullet', 'blitz', 'rapid', 'classical', 'correspondence',
+                'chess960', 'atomic', 'antichess', 'racingKings', 'crazyhouse',
+                'kingOfTheHill', 'threeCheck', 'horde'
+            ];
+            const VARIANT_LABELS = {
+                ultraBullet: 'UltraBullet', bullet: 'Bullet', blitz: 'Blitz', rapid: 'Rapid',
+                classical: 'Classical', correspondence: 'Correspondence', chess960: 'Chess960',
+                atomic: 'Atomic', antichess: 'Antichess', racingKings: 'Racing Kings',
+                crazyhouse: 'Crazyhouse', kingOfTheHill: 'King of the Hill',
+                threeCheck: 'Three-check', horde: 'Horde'
+            };
+            const DAY = 86400000;
+            const $ = id => document.getElementById(id);
+            const fmt = n => n.toLocaleString();
+            const dateFmt = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+            const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+            const isDark = () => document.documentElement.getAttribute('data-theme') !== 'light';
+            const signed = n => (n > 0 ? '+' : '') + n;
 
-        const userName = document.getElementById('userName').value;
-        const variant = document.getElementById('variant').value;
+            const S = { user: $('userName').value, variant: null, period: 'day', range: 90 };
+            let byVariant = {};
+            let candles = [];
+            let root = null, xAxis = null;
 
-        rawData = data[userName].games.filter(x => x.type == variant);
+            try {
+                const u = localStorage.getItem('lichess-dash-user');
+                if (u && data[u]) { S.user = u; $('userName').value = u; }
+            } catch (e) { }
 
-        rawData.forEach((game) => {
-            const day = new Date(game.timestamp);
-            day.setHours(0, 0, 0, 0);
-            const dayKey = day.getTime();
-
-            if (!grouped[dayKey]) {
-                grouped[dayKey] = [];
+            /* ───────── Data ───────── */
+            function splitByVariant() {
+                byVariant = {};
+                VARIANTS.forEach(v => byVariant[v] = []);
+                for (const g of data[S.user].games) if (byVariant[g.type]) byVariant[g.type].push(g);
+                VARIANTS.forEach(v => byVariant[v].sort((a, b) => a.timestamp - b.timestamp));
             }
 
-            grouped[dayKey].push(game);
-        });
+            function periodStart(ts, period) {
+                const d = new Date(ts);
+                if (period === 'day') return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+                if (period === 'week') return new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)).getTime();
+                return new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+            }
 
-        const finalData = Object.entries(grouped).map(([dayKey, games]) => {
-            games.sort((a, b) => a.timestamp - b.timestamp);
-            const ratings = games.map((g) => g.rating + (g?.ratingDiff || 0));
+            /* games oldest → newest. open = rating before the first game of the period,
+               close = rating after the last one; high/low include the open. */
+            function toCandles(games, period) {
+                const out = [];
+                let c = null;
+                for (const g of games) {
+                    const key = periodStart(g.timestamp, period);
+                    const after = g.rating + (g.ratingDiff || 0);
+                    if (!c || c.date !== key) {
+                        c = { date: key, open: g.rating, high: g.rating, low: g.rating, close: g.rating, games: 0, wins: 0, losses: 0, draws: 0 };
+                        out.push(c);
+                    }
+                    c.close = after;
+                    if (after > c.high) c.high = after;
+                    if (after < c.low) c.low = after;
+                    c.games++;
+                    c[g.result === 'win' ? 'wins' : g.result === 'loss' ? 'losses' : 'draws']++;
+                }
+                out.forEach(c => {
+                    c.change = c.close - c.open;
+                    c.changeStr = signed(c.change);
+                    c.wdl = `${c.wins}W ${c.draws}D ${c.losses}L`;
+                });
+                return out;
+            }
 
-            return {
-                date: Number(dayKey),
-                open: games[0].rating,
-                close: games[games.length - 1].rating + (games[games.length - 1]?.ratingDiff || 0),
-                high: Math.max(...ratings),
-                low: Math.min(...ratings),
-                volume: games.length,
-            };
-        });
+            /* ───────── Header ───────── */
+            function renderLastUpdated() {
+                const ts = data[S.user].lastUpdated;
+                const m = Math.round((Date.now() - ts) / 60000);
+                $('lastUpdated').textContent = 'Synced ' + (m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`);
+                $('lastUpdated').title = new Date(ts).toLocaleString();
+            }
 
-        finalData.sort((a, b) => a.date - b.date);
+            function renderTabs() {
+                $('variantSelector').innerHTML = VARIANTS.filter(v => byVariant[v].length).map(v =>
+                    `<button class="variant-btn${v === S.variant ? ' active' : ''}" data-variant="${v}">${VARIANT_LABELS[v]}<span class="count">${fmt(byVariant[v].length)}</span></button>`
+                ).join('') || '<span class="muted" style="padding:6px">No games recorded</span>';
+            }
 
-        return finalData;
-    }
+            /* ───────── Stats ───────── */
+            function renderStats() {
+                const el = $('statsBar');
+                if (!candles.length) { el.innerHTML = '<div class="stat-card empty">No games recorded for this variant.</div>'; return; }
 
-    function drawChart() {
-        const formattedData = convertToOHLC();
-        console.log(formattedData);
-        const closes = formattedData.map(x => x.close);
+                const last = candles[candles.length - 1];
+                let hi = candles[0], lo = candles[0], best = candles[0], worst = candles[0];
+                let up = 0;
+                for (const c of candles) {
+                    if (c.high > hi.high) hi = c;
+                    if (c.low < lo.low) lo = c;
+                    if (c.change > best.change) best = c;
+                    if (c.change < worst.change) worst = c;
+                    if (c.change > 0) up++;
+                }
+                const unit = { day: 'day', week: 'week', month: 'month' }[S.period];
+                const cls = n => n > 0 ? 'pos' : n < 0 ? 'neg' : 'neu';
+                const card = (label, value, sub) =>
+                    `<div class="stat-card"><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-sub">${sub}</div></div>`;
 
-        document.getElementById("currentRating").innerText =
-            closes.at(-1) || "-";
+                el.innerHTML =
+                    card('Current', last.close, `<span class="${cls(last.change)}">${last.changeStr}</span> last ${unit}`) +
+                    card('All-time high', hi.high, dateFmt.format(hi.date)) +
+                    card('All-time low', lo.low, dateFmt.format(lo.date)) +
+                    card(`Best ${unit}`, `<span class="pos">${signed(best.change)}</span>`, dateFmt.format(best.date)) +
+                    card(`Worst ${unit}`, `<span class="neg">${signed(worst.change)}</span>`, dateFmt.format(worst.date)) +
+                    card(`${unit[0].toUpperCase() + unit.slice(1)}s up`, Math.round(up / candles.length * 100) + '<span class="muted" style="font-size:14px">%</span>',
+                        `${fmt(up)} of ${fmt(candles.length)} ${unit}s`);
+            }
 
-        document.getElementById("highestRating").innerText =
-            Math.max(...formattedData.map(x => x.high));
+            /* ───────── Chart ───────── */
+            function disposeChart() {
+                if (root) { root.dispose(); root = null; xAxis = null; }
+            }
 
-        document.getElementById("lowestRating").innerText =
-            Math.min(...formattedData.map(x => x.low));
+            function renderChart() {
+                disposeChart();
+                $('chartEmpty').classList.toggle('show', !candles.length);
+                $('chartDiv').style.display = candles.length ? '' : 'none';
+                $('chartSub').textContent = candles.length ? `${fmt(candles.length)} ${S.period}s · ${fmt(byVariant[S.variant].length)} games` : '';
+                if (!candles.length || typeof am5 === 'undefined') return;
 
-        document.getElementById("totalDays").innerText =
-            formattedData.length;
+                const C = k => am5.color(css(k));
+                const win = css('--win'), loss = css('--loss');
 
-        if (globalRoot != -1) {
-            globalRoot.dispose();
-        }
+                root = am5.Root.new('chartDiv');
+                root.interfaceColors.setAll({
+                    positive: am5.color(win),
+                    negative: am5.color(loss),
+                    grid: C('--text3'),
+                    text: C('--text2'),
+                    background: C('--surface'),
+                    alternativeBackground: C('--surface2'),
+                    primaryButton: C('--accent'),
+                    alternativeText: C('--text')
+                });
+                root.numberFormatter.set('numberFormat', '#');
 
-        am5.ready(function () {
-            var root = am5.Root.new("chartDiv");
-            const myTheme = am5.Theme.new(root);
-            root.setThemes([
-                am5themes_Animated.new(root)
-            ]);
-            var chart = root.container.children.push(
-                am5xy.XYChart.new(root, {
-                    panX: true,
-                    panY: true,
-                    wheelX: "panX",
-                    wheelY: "zoomX",
-                    paddingLeft: 0
-                })
-            );
-            chart.zoomOutButton.dispose();
+                const theme = am5.Theme.new(root);
+                theme.rule('Label').setAll({ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, fill: C('--text3') });
+                theme.rule('Grid').setAll({ strokeOpacity: isDark() ? 0.08 : 0.12 });
+                root.setThemes([am5themes_Animated.new(root), theme]);
 
-            var xAxis = chart.xAxes.push(
-                am5xy.GaplessDateAxis.new(root, {
-                    maxDeviation: 0.5,
-                    baseInterval: {
-                        timeUnit: 'day',
-                        count: 1
-                    },
-                    renderer: am5xy.AxisRendererX.new(root, {
-                        pan: "zoom",
-                        minorGridEnabled: true
-                    }),
-                    tooltip: am5.Tooltip.new(root, {})
-                })
-            );
-            var yAxis = chart.yAxes.push(
-                am5xy.ValueAxis.new(root, {
-                    maxDeviation: 1,
-                    renderer: am5xy.AxisRendererY.new(root, {
-                        pan: "zoom"
-                    })
-                })
-            );
-            var color = root.interfaceColors.get("background");
-            var series = chart.series.push(
-                am5xy.CandlestickSeries.new(root, {
-                    fill: color,
-                    calculateAggregates: true,
-                    stroke: color,
-                    xAxis: xAxis,
-                    yAxis: yAxis,
-                    valueXField: "date",
-                    valueYField: "close",
-                    highValueYField: "high",
-                    lowValueYField: "low",
-                    openValueYField: "open",
-                    calculateAggregates: true,
-                    tooltip: am5.Tooltip.new(root, {
-                        pointerOrientation: "horizontal",
-                        labelText: "O: {openValueY}\nL: {lowValueY}\nH: {highValueY}\nC: {valueY}"
-                    })
-                })
-            );
-            var cursor = chart.set(
-                "cursor",
-                am5xy.XYCursor.new(root, {
-                    xAxis: xAxis
-                })
-            );
-            cursor.lineY.set("visible", false);
-            chart.leftAxesContainer.set("layout", root.verticalLayout);
-            series.events.once("datavalidated", function (ev) {
-                let date = new Date(formattedData.at(-1).date);
-                date.setDate(date.getDate() + 5);
-                const past = Math.min(50, formattedData.length);
-                ev.target.get("xAxis").zoomToDates(new Date(formattedData[formattedData.length - past].date), date);
+                const chart = root.container.children.push(am5xy.XYChart.new(root, {
+                    panX: true, panY: false, wheelX: 'panX', wheelY: 'zoomX',
+                    pinchZoomX: true, paddingLeft: 0, paddingRight: 8,
+                    layout: root.verticalLayout
+                }));
+                chart.zoomOutButton.set('forceHidden', true);
+                chart.rightAxesContainer.set('layout', root.verticalLayout);  // stack price axis above volume axis
+
+                xAxis = chart.xAxes.push(am5xy.GaplessDateAxis.new(root, {
+                    baseInterval: { timeUnit: S.period, count: 1 },
+                    maxDeviation: 0.2,
+                    renderer: am5xy.AxisRendererX.new(root, { minGridDistance: 80, pan: 'zoom' })
+                }));
+
+                const yAxis = chart.yAxes.push(am5xy.ValueAxis.new(root, {
+                    height: am5.percent(78),
+                    extraMax: 0.04, extraMin: 0.04,
+                    renderer: am5xy.AxisRendererY.new(root, { opposite: true, minGridDistance: 40 })
+                }));
+
+                const volAxis = chart.yAxes.push(am5xy.ValueAxis.new(root, {
+                    height: am5.percent(22),
+                    min: 0, extraMax: 0.1,
+                    renderer: am5xy.AxisRendererY.new(root, { opposite: true, minGridDistance: 30 })
+                }));
+                volAxis.get('renderer').grid.template.set('forceHidden', true);
+                volAxis.set('marginTop', 14);
+                /* make sure the price axis sits on top and the games-played axis underneath */
+                const rac = chart.rightAxesContainer.children;
+                rac.removeValue(volAxis);
+                rac.push(volAxis);
+
+                const tip = () => {
+                    const t = am5.Tooltip.new(root, {
+                        pointerOrientation: 'horizontal',
+                        getFillFromSprite: false,
+                        autoTextColor: false,
+                        labelText:
+                            `[fontSize:12px #${css('--text').replace('#', '')}]{date.formatDate('${S.period === 'month' ? 'MMMM yyyy' : S.period === 'week' ? "'Week of' MMM d, yyyy" : 'EEE, MMM d, yyyy'}')}[/]\n` +
+                            `[fontSize:20px bold #${css('--text').replace('#', '')}]{valueY}[/]  [fontSize:12px]{changeStr}[/]\n` +
+                            `O {openValueY}   H {highValueY}\nL {lowValueY}   C {valueY}\n{games} games · {wdl}`
+                    });
+                    t.get('background').setAll({ fill: C('--surface2'), stroke: C('--border2'), fillOpacity: 0.97, strokeOpacity: 1 });
+                    t.label.setAll({ fill: C('--text2'), fontFamily: 'JetBrains Mono, monospace', fontSize: 11, lineHeight: 1.5 });
+                    return t;
+                };
+
+                const series = chart.series.push(am5xy.CandlestickSeries.new(root, {
+                    xAxis, yAxis,
+                    valueXField: 'date',
+                    openValueYField: 'open', highValueYField: 'high',
+                    lowValueYField: 'low', valueYField: 'close',
+                    tooltip: tip()
+                }));
+                series.columns.template.setAll({ width: am5.percent(70), strokeWidth: 1 });
+
+                const vol = chart.series.push(am5xy.ColumnSeries.new(root, {
+                    xAxis, yAxis: volAxis,
+                    valueXField: 'date', valueYField: 'games'
+                }));
+                vol.columns.template.setAll({ width: am5.percent(70), strokeOpacity: 0, fillOpacity: 0.45 });
+                vol.columns.template.adapters.add('fill', (f, target) => {
+                    const c = target.dataItem?.dataContext;
+                    return c ? am5.color(c.change >= 0 ? win : loss) : f;
+                });
+
+                const cursor = chart.set('cursor', am5xy.XYCursor.new(root, { xAxis, behavior: 'none' }));
+                cursor.lineY.set('visible', false);
+                cursor.lineX.setAll({ stroke: C('--text3'), strokeDasharray: [3, 3], strokeOpacity: 0.8 });
+
+                series.data.setAll(candles);
+                vol.data.setAll(candles);
+                series.events.once('datavalidated', applyRange);
+                chart.appear(400, 50);
+            }
+
+            function applyRange() {
+                if (!xAxis || !candles.length) return;
+                const lastTs = candles[candles.length - 1].date;
+                if (!S.range) { xAxis.zoom(0, 1); return; }
+                const from = lastTs - S.range * DAY;
+                /* show at least ~10 candles so short ranges on weekly/monthly views still make sense */
+                const minIdx = Math.max(0, candles.length - 10);
+                const start = Math.min(from, candles[minIdx].date);
+                xAxis.zoomToDates(new Date(start), new Date(lastTs + DAY * (S.period === 'month' ? 31 : S.period === 'week' ? 7 : 1)));
+            }
+
+            /* ───────── Wiring ───────── */
+            function setActive(groupId, attr, val) {
+                document.querySelectorAll(`#${groupId} button`).forEach(b => b.classList.toggle('active', b.dataset[attr] === String(val)));
+            }
+
+            function refresh() {
+                candles = toCandles(byVariant[S.variant], S.period);
+                renderStats();
+                renderChart();
+            }
+
+            function setVariant(v) {
+                S.variant = v;
+                document.querySelectorAll('.variant-btn').forEach(b => b.classList.toggle('active', b.dataset.variant === v));
+                refresh();
+            }
+
+            function setUser(u) {
+                S.user = u;
+                try { localStorage.setItem('lichess-dash-user', u); } catch (e) { }
+                splitByVariant();
+                if (!S.variant || !byVariant[S.variant].length)
+                    S.variant = VARIANTS.reduce((a, b) => byVariant[b].length > byVariant[a].length ? b : a, 'bullet');
+                renderLastUpdated();
+                renderTabs();
+                setVariant(S.variant);
+            }
+
+            $('variantSelector').addEventListener('click', e => {
+                const b = e.target.closest('.variant-btn');
+                if (b && b.dataset.variant !== S.variant) setVariant(b.dataset.variant);
             });
-            series.data.setAll(formattedData);
-            var volumeAxis = chart.yAxes.push(
-                am5xy.ValueAxis.new(root, {
-                    height: am5.percent(25),
-                    y: am5.percent(85),
-                    renderer: am5xy.AxisRendererY.new(root, {})
-                })
-            );
+            $('userName').addEventListener('change', e => setUser(e.target.value));
+            $('rangeToggle').addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                S.range = +b.dataset.range; setActive('rangeToggle', 'range', S.range); applyRange();
+            });
+            $('periodToggle').addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b || b.dataset.period === S.period) return;
+                S.period = b.dataset.period; setActive('periodToggle', 'period', S.period); refresh();
+            });
 
-            var volumeSeries = chart.series.push(
-                am5xy.ColumnSeries.new(root, {
-                    name: "Volume",
-                    xAxis: xAxis,
-                    yAxis: volumeAxis,
-                    valueXField: "date",
-                    valueYField: "volume",
-                    tooltip: am5.Tooltip.new(root, {
-                        pointerOrientation: "horizontal",
-                        labelText: "V: {valueY}"
-                    }),
-                    clustered: false
-                })
-            );
+            function syncThemeIcon() { $('themeToggle').textContent = isDark() ? '☀' : '☾'; }
+            $('themeToggle').addEventListener('click', () => {
+                const next = isDark() ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                try { localStorage.setItem('lichess-dash-theme', next); } catch (e) { }
+                syncThemeIcon();
+                renderChart();
+            });
 
-            volumeSeries.data.setAll(formattedData);
-            globalRoot = root;
-        });
-    }
-</script>
+            syncThemeIcon();
+            setUser(S.user);
+        })();
+    </script>
+</body>
 
 </html>
