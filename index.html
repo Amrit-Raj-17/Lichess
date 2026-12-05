@@ -6,731 +6,834 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lichess Dashboard</title>
 
-    <script src="data/data.js"></script>
-    <script src="data/profiles.js"></script>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script>
+        /* apply saved theme before first paint to avoid a flash */
+        try { document.documentElement.setAttribute('data-theme', localStorage.getItem('lichess-dash-theme') || 'dark'); } catch (e) { }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
-
     <link rel="stylesheet" href="style.css">
+
+    <script src="data/data.js"></script>
+    <script src="data/profiles.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 
 <body>
-
     <div class="app">
 
         <!-- ── Header ── -->
         <header class="header">
             <div class="header-top">
-                <div class="header-left">
-                    <div>
-                        <div class="logo"><span class="logo-icon">♟</span>lichess<span>.</span>dash</div>
-                        <div class="last-updated" id="lastUpdated">—</div>
-                    </div>
+                <div>
+                    <div class="logo"><span class="logo-icon">♞</span>lichess<span>.</span>dash</div>
+                    <div class="last-updated" id="lastUpdated">—</div>
                 </div>
                 <div class="header-right">
-                    <a href="ohlc.html">OHLC</a>
-                    <div class="user-select-wrap">
-                        <label for="userName">Player</label>
-                        <select id="userName" name="username">
-                            <option value="Heal_Potion" selected>Heal Potion</option>
-                            <option value="blitz_slayer">Blitz Slayer</option>
-                            <option value="power_factor">Power Factor</option>
-                            <option value="satrit">Satrit</option>
-                            <option value="penguin_d4c4">Penguin D4C4</option>
-                        </select>
-                    </div>
-                    <button class="theme-toggle" id="themeToggle" title="Toggle theme">☀</button>
+                    <a class="nav-link" href="ohlc.html">OHLC view</a>
+                    <select class="select" id="userName" aria-label="Player">
+                        <option value="Heal_Potion" selected>Heal Potion</option>
+                        <option value="blitz_slayer">Blitz Slayer</option>
+                        <option value="power_factor">Power Factor</option>
+                        <option value="satrit">Satrit</option>
+                        <option value="penguin_d4c4">Penguin D4C4</option>
+                    </select>
+                    <button class="icon-btn" id="themeToggle" title="Toggle theme">☀</button>
                 </div>
             </div>
-
-            <div class="header-bottom">
-                <div class="variant-selector" id="variantSelector"></div>
-            </div>
+            <nav class="variant-selector" id="variantSelector"></nav>
         </header>
 
-        <!-- ── Profile Card ── -->
-        <div class="profile-card" id="profileCard"></div>
+        <!-- ── Profile ── -->
+        <section class="card profile-card" id="profileCard"></section>
 
-        <!-- ── Stats Bar ── -->
-        <div class="stats-bar" id="statsBar"></div>
+        <!-- ── Stats ── -->
+        <section class="stats-bar" id="statsBar"></section>
 
-        <!-- ── Rating Chart ── -->
-        <div class="chart-section">
-            <div class="chart-header">
-                <div class="section-title">Rating Over Time</div>
-                <div class="agg-toggle" id="aggToggle">
-                    <button class="agg-btn active" data-agg="game">Per Game</button>
-                    <button class="agg-btn" data-agg="day">Daily</button>
-                    <button class="agg-btn" data-agg="week">Weekly</button>
-                    <button class="agg-btn" data-agg="month">Monthly</button>
+        <!-- ── Rating chart ── -->
+        <section class="card">
+            <div class="card-head">
+                <div class="section-title">Rating over time <span class="section-sub" id="chartSub"></span></div>
+                <div class="controls">
+                    <div class="seg" id="rangeToggle">
+                        <button data-range="30">1M</button>
+                        <button data-range="90">3M</button>
+                        <button data-range="365">1Y</button>
+                        <button data-range="0" class="active">All</button>
+                    </div>
+                    <div class="seg" id="aggToggle">
+                        <button data-agg="game" class="active">Game</button>
+                        <button data-agg="day">Day</button>
+                        <button data-agg="week">Week</button>
+                        <button data-agg="month">Month</button>
+                    </div>
                 </div>
             </div>
             <div class="chart-wrap">
                 <canvas id="ratingChart"></canvas>
+                <div class="chart-empty" id="chartEmpty">No games in this period</div>
             </div>
-        </div>
+        </section>
 
-        <!-- ── Recent Form ── -->
-        <div class="form-section">
-            <div class="section-title">Recent Form — last 30 games</div>
+        <!-- ── Recent form ── -->
+        <section class="card">
+            <div class="card-head">
+                <div class="section-title">Recent form <span class="section-sub">last 30 games · newest first</span></div>
+            </div>
             <div class="form-strip" id="formStrip"></div>
-        </div>
+        </section>
 
-        <!-- ── Game Log ── -->
-        <div class="table-section">
-            <div class="table-header">
-                <div class="section-title">Game Log</div>
+        <!-- ── Game log ── -->
+        <section class="card" id="gameLog">
+            <div class="card-head" style="padding-bottom:14px;">
+                <div class="section-title">Game log <span class="section-sub" id="tableSub"></span></div>
+            </div>
+            <div class="table-toolbar">
+                <input class="input" id="fOpp" type="search" placeholder="Search opponent…" autocomplete="off">
+                <select class="select" id="fResult" aria-label="Result">
+                    <option value="">All results</option>
+                    <option value="win">Wins</option>
+                    <option value="loss">Losses</option>
+                    <option value="draw">Draws</option>
+                </select>
+                <select class="select" id="fColor" aria-label="Color">
+                    <option value="">Both colors</option>
+                    <option value="white">White</option>
+                    <option value="black">Black</option>
+                </select>
+                <label class="check"><input type="checkbox" id="fRated"> Rated only</label>
             </div>
             <div class="table-scroll">
-                <table id="gamesTable">
+                <table>
                     <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Game</th>
-                            <th>Rated</th>
+                        <tr id="tableHead">
+                            <th data-sort="date" class="sorted">Date</th>
                             <th>Color</th>
-                            <th>My Rating</th>
-                            <th>Opponent</th>
-                            <th>Opp. Rating</th>
-                            <th>Result</th>
+                            <th data-sort="result">Result</th>
+                            <th data-sort="rating" class="num">My rating</th>
+                            <th data-sort="opp">Opponent</th>
+                            <th data-sort="oppR" class="num">Opp. rating</th>
                             <th>Clock</th>
-                            <th>Moves</th>
-                            <th>Date</th>
+                            <th data-sort="moves" class="num">Moves</th>
+                            <th>Game</th>
                         </tr>
                     </thead>
                     <tbody id="gamesBody"></tbody>
                 </table>
             </div>
-        </div>
+            <div class="pager">
+                <div id="pageInfo"></div>
+                <div class="controls">
+                    <button class="icon-btn" id="pgFirst" title="First page">«</button>
+                    <button class="icon-btn" id="pgPrev" title="Previous page">‹</button>
+                    <span id="pageNum"></span>
+                    <button class="icon-btn" id="pgNext" title="Next page">›</button>
+                    <button class="icon-btn" id="pgLast" title="Last page">»</button>
+                </div>
+            </div>
+        </section>
 
-    </div><!-- /.app -->
+    </div>
 
-    <!-- Tooltip -->
     <div class="chart-tooltip" id="chartTooltip"></div>
 
-    <!-- ── Main Script ── -->
     <script>
         (function () {
 
-            /* ── Constants ── */
+            /* ───────── Constants ───────── */
             const VARIANTS = [
-                'ultraBullet', 'bullet', 'blitz', 'classical', 'rapid',
-                'correspondence', 'chess960', 'atomic', 'antichess', 'racingKings', 'crazyhouse',
+                'ultraBullet', 'bullet', 'blitz', 'rapid', 'classical', 'correspondence',
+                'chess960', 'atomic', 'antichess', 'racingKings', 'crazyhouse',
                 'kingOfTheHill', 'threeCheck', 'horde'
             ];
             const VARIANT_LABELS = {
-                antichess: 'Antichess', blitz: 'Blitz', bullet: 'Bullet',
-                ultraBullet: 'Ultra Bullet', classical: 'Classical', rapid: 'Rapid',
-                correspondence: 'Correspondence', chess960: 'Chess 960', atomic: 'Atomic',
-                racingKings: 'Racing Kings', crazyhouse: 'Crazyhouse',
-                kingOfTheHill: 'King of the Hill', threeCheck: 'Three Check', horde: 'Horde'
+                ultraBullet: 'UltraBullet', bullet: 'Bullet', blitz: 'Blitz', rapid: 'Rapid',
+                classical: 'Classical', correspondence: 'Correspondence', chess960: 'Chess960',
+                atomic: 'Atomic', antichess: 'Antichess', racingKings: 'Racing Kings',
+                crazyhouse: 'Crazyhouse', kingOfTheHill: 'King of the Hill',
+                threeCheck: 'Three-check', horde: 'Horde'
             };
-            const PER_GAME_CROWDED = 100;
+            /* boards are only drawn for variants chess.js understands */
+            const BOARD_VARIANTS = new Set(['ultraBullet', 'bullet', 'blitz', 'rapid', 'classical', 'correspondence']);
+            const PAGE_SIZE = 50;
+            const POINT_LIMIT = 400;      // above this, per-game points are hidden for speed
+            const DECIMATE_LIMIT = 1500;  // above this, the line is downsampled (LTTB)
+            const PIECES = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+            const DAY = 86400000;
 
-            const PIECE_UNICODE = {
-                K: { sym: '♔', cls: 'wp' }, Q: { sym: '♕', cls: 'wp' }, R: { sym: '♖', cls: 'wp' },
-                B: { sym: '♗', cls: 'wp' }, N: { sym: '♘', cls: 'wp' }, P: { sym: '♙', cls: 'wp' },
-                k: { sym: '♚', cls: 'bp' }, q: { sym: '♛', cls: 'bp' }, r: { sym: '♜', cls: 'bp' },
-                b: { sym: '♝', cls: 'bp' }, n: { sym: '♞', cls: 'bp' }, p: { sym: '♟', cls: 'bp' },
+            /* ───────── State ───────── */
+            const $ = id => document.getElementById(id);
+            const S = {
+                user: $('userName').value,
+                variant: null,
+                agg: 'game',
+                aggAuto: true,         // pick aggregation automatically until the user chooses one
+                range: 0,              // days, 0 = all
+                sort: 'date', asc: false,
+                filter: { opp: '', result: '', color: '', rated: false },
+                page: 0,
+                view: [],              // filtered + sorted games for the table
+                openId: null
             };
+            let cache = {};            // per-variant derived data for the current user
+            let chart = null;
+            let chartGames = [];       // points behind the chart (games or buckets)
+            let viewer = null;         // { fens, moves, idx, game }
 
-            /* ── State ── */
-            let activeUser = document.getElementById('userName').value;
-            let dataByType = {};
-            let currentVariant = 'bullet';
-            let currentAgg = 'game';
-            let ratingChart = null;
-            let expandedRow = null;
+            try {
+                const savedUser = localStorage.getItem('lichess-dash-user');
+                if (savedUser && data[savedUser]) { S.user = savedUser; $('userName').value = savedUser; }
+            } catch (e) { }
 
-            /* ── User Switch ── */
-            document.getElementById('userName').addEventListener('change', e => {
-                activeUser = e.target.value;
-                init();
-            });
+            /* ───────── Helpers ───────── */
+            const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const fmt = n => (typeof n === 'number' ? n.toLocaleString() : n);
+            const pad = n => String(n).padStart(2, '0');
+            const localDay = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+            const after = g => g.rating + (g.ratingDiff || 0);
+            const plies = g => g._ply ?? (g._ply = g.moves ? g.moves.trim().split(/\s+/).length : 0);
+            const dateFmt = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+            const timeFmt = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit' });
+            const isDark = () => document.documentElement.getAttribute('data-theme') !== 'light';
+            const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-            /* ── Init ── */
-            function init() {
-                prepareData();
-                renderProfileCard();
-                renderLastUpdated();
-                renderVariantSelector();
-                initTheme();
-
-                const count = dataByType[currentVariant].length;
-                if (count > 2000) setAgg('month');
-                else if (count > 800) setAgg('week');
-                else if (count > PER_GAME_CROWDED) setAgg('day');
-                else setAgg('game');
-
-                renderAll();
+            function flagEmoji(code) {
+                if (!code || !/^[A-Z]{2}$/.test(code)) return '';
+                return String.fromCodePoint(...[...code].map(c => 0x1F1A5 + c.charCodeAt(0)));
             }
 
-            /* ── Data ── */
-            function prepareData() {
-                VARIANTS.forEach(v => dataByType[v] = []);
-                const sorted = [...data[activeUser].games].sort((a, b) => b.timestamp - a.timestamp);
-                sorted.forEach(g => { if (dataByType[g.type]) dataByType[g.type].push(g); });
+            function timeAgo(ts) {
+                const m = Math.round((Date.now() - ts) / 60000);
+                if (m < 1) return 'just now';
+                if (m < 60) return `${m} min ago`;
+                const h = Math.round(m / 60);
+                if (h < 24) return `${h} h ago`;
+                return `${Math.round(h / 24)} d ago`;
             }
 
-            /* ── Profile Card ── */
-            function renderProfileCard() {
-                const p = profiles[activeUser].profile;
-                const pp = p.profile || {};
-                const c = p.count;
-                const hours = Math.floor(p.playTime.total / 3600);
-                const winPct = ((c.win / c.all) * 100).toFixed(1);
-                const memberYears = ((Date.now() - p.createdAt) / 86400000 / 365).toFixed(1);
-
-                document.getElementById('profileCard').innerHTML = `
-                    <div class="profile-avatar">
-                        <img src="https://i.imgur.com/d8IPBKz.png" alt="Avatar">
-                    </div>
-                    <div>
-                        <div class="profile-name">
-                            <a href="${p.url}" target="_blank">${p.username}</a>
-                            ${pp.flag ? '<span style="margin-left:6px;font-size:14px;">🇮🇳</span>' : ''}
-                        </div>
-                        <div class="profile-meta">${pp.realName ? pp.realName + ' · ' : ''}${pp.location || ''}</div>
-                    </div>
-                    <div class="profile-divider"></div>
-                    <div class="profile-stat">
-                        <div class="profile-stat-label">All Games</div>
-                        <div class="profile-stat-value">${c.all.toLocaleString()}</div>
-                    </div>
-                    <div class="profile-stat">
-                        <div class="profile-stat-label">Wins</div>
-                        <div class="profile-stat-value win">${c.win.toLocaleString()}</div>
-                    </div>
-                    <div class="profile-stat">
-                        <div class="profile-stat-label">Losses</div>
-                        <div class="profile-stat-value loss">${c.loss.toLocaleString()}</div>
-                    </div>
-                    <div class="profile-stat">
-                        <div class="profile-stat-label">Draws</div>
-                        <div class="profile-stat-value draw">${c.draw.toLocaleString()}</div>
-                    </div>
-                    <div class="profile-stat">
-                        <div class="profile-stat-label">Win Rate</div>
-                        <div class="profile-stat-value">${winPct}%</div>
-                    </div>
-                    <div class="profile-divider"></div>
-                    <div class="profile-stat">
-                        <div class="profile-stat-label">Puzzle Rating</div>
-                        <div class="profile-stat-value">${profiles[activeUser].profile.perfs?.puzzle?.rating || '-'}</div>
-                    </div>
-                    <div class="profile-stat">
-                        <div class="profile-stat-label">Time Played</div>
-                        <div class="profile-stat-value">${hours.toLocaleString()}h</div>
-                    </div>
-                    <div class="profile-stat">
-                        <div class="profile-stat-label">Member</div>
-                        <div class="profile-stat-value">${memberYears}y</div>
-                    </div>
-                `;
+            /* ───────── Data ───────── */
+            function buildCache() {
+                cache = {};
+                VARIANTS.forEach(v => cache[v] = { desc: [], aggs: {} });
+                for (const g of data[S.user].games) if (cache[g.type]) cache[g.type].desc.push(g);
+                VARIANTS.forEach(v => cache[v].desc.sort((a, b) => b.timestamp - a.timestamp));
             }
 
-            /* ── Last Updated ── */
-            function renderLastUpdated() {
-                const d = new Date(profiles[activeUser].lastUpdated);
-                const lastUpdated = new Date(data[activeUser].lastUpdated);
-                document.getElementById('lastUpdated').textContent =
-                    'Updated ' + d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) +
-                    ' & ' + lastUpdated.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-            }
+            const games = () => cache[S.variant].desc;
 
-            /* ── Variant Selector ── */
-            function renderVariantSelector() {
-                const container = document.getElementById('variantSelector');
-                container.innerHTML = '';
-                VARIANTS.forEach(v => {
-                    const btn = document.createElement('button');
-                    btn.className = 'variant-btn' + (v === currentVariant ? ' active' : '');
-                    btn.textContent = VARIANT_LABELS[v];
-                    btn.dataset.variant = v;
-                    btn.addEventListener('click', () => {
-                        currentVariant = v;
-                        document.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
-                        btn.classList.add('active');
-                        const count = dataByType[v].length;
-                        if (count > PER_GAME_CROWDED && currentAgg === 'game') {
-                            setAgg(count > 2000 ? 'month' : count > 800 ? 'week' : 'day');
-                        } else if (count <= PER_GAME_CROWDED) {
-                            setAgg('game');
-                        }
-                        renderAll();
-                    });
-                    container.appendChild(btn);
-                });
-            }
-
-            /* ── Stats ── */
-            function renderStats() {
-                const games = dataByType[currentVariant];
-                if (!games.length) {
-                    document.getElementById('statsBar').innerHTML =
-                        '<div style="color:var(--text3);padding:14px;">No games recorded for this variant.</div>';
-                    return;
-                }
-                const perf = profiles[activeUser].profile.perfs[currentVariant] || {};
-                const wins = games.filter(g => g.result === 'win').length;
-                const losses = games.filter(g => g.result === 'loss').length;
-                const draws = games.filter(g => g.result === 'draw').length;
-                const winRate = ((wins / games.length) * 100).toFixed(1);
-                const ratingDelta = perf.prog || 0;
-                const deltaSign = ratingDelta >= 0 ? '+' : '';
-                const deltaClass = ratingDelta > 0 ? 'pos' : ratingDelta < 0 ? 'neg' : 'neu';
-                const provStr = perf.prov ? '<span style="color:var(--text3);font-size:10px;"> ?</span>' : '';
-
-                document.getElementById('statsBar').innerHTML = `
-                    <div class="stat-card">
-                        <div class="stat-label">Rating</div>
-                        <div class="stat-value">${perf.rating || '—'}${provStr}</div>
-                        <div class="stat-badge ${deltaClass}">${deltaSign}${ratingDelta} prog</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Played</div>
-                        <div class="stat-value">${games.length.toLocaleString()}</div>
-                    </div>
-                    <div class="stat-card wins">
-                        <div class="stat-label">Wins</div>
-                        <div class="stat-value" style="color:var(--win)">${wins.toLocaleString()}</div>
-                    </div>
-                    <div class="stat-card rate">
-                        <div class="stat-label">Win Rate</div>
-                        <div class="stat-value">${winRate}<span style="font-size:14px;color:var(--text3)">%</span></div>
-                    </div>
-                    <div class="stat-card loss">
-                        <div class="stat-label">Losses</div>
-                        <div class="stat-value" style="color:var(--loss)">${losses.toLocaleString()}</div>
-                    </div>
-                    <div class="stat-card draw">
-                        <div class="stat-label">Draws</div>
-                        <div class="stat-value" style="color:var(--draw)">${draws.toLocaleString()}</div>
-                    </div>
-                `;
-            }
-
-            /* ── Aggregation helpers ── */
-            function getBucketKey(timestamp, agg) {
-                const d = new Date(timestamp);
-                if (agg === 'day') return d.toISOString().split('T')[0];
+            function bucketKey(ts, agg) {
+                const d = new Date(ts);
+                if (agg === 'day') return localDay(d);
                 if (agg === 'week') {
-                    const day = d.getDay() || 7;
-                    const mon = new Date(d);
-                    mon.setDate(d.getDate() - day + 1);
-                    return mon.toISOString().split('T')[0];
+                    const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+                    return localDay(mon);
                 }
-                if (agg === 'month') return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-                return null;
+                return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
             }
 
-            function aggregateGames(games, agg) {
-                if (agg === 'game') return null;
-                const buckets = new Map();
-                games.forEach(g => {
-                    const key = getBucketKey(g.timestamp, agg);
-                    if (!buckets.has(key)) buckets.set(key, []);
-                    buckets.get(key).push(g);
-                });
-                const result = [];
-                buckets.forEach((gs, key) => {
-                    result.push({
-                        key,
-                        avgRating: Math.round(gs.reduce((s, g) => s + g.rating, 0) / gs.length),
-                        wins: gs.filter(g => g.result === 'win').length,
-                        losses: gs.filter(g => g.result === 'loss').length,
-                        draws: gs.filter(g => g.result === 'draw').length,
-                        count: gs.length,
-                        maxRating: Math.max(...gs.map(g => g.rating)),
-                        minRating: Math.min(...gs.map(g => g.rating)),
-                        games: gs
-                    });
-                });
-                return result.sort((a, b) => a.key.localeCompare(b.key));
-            }
-
-            /* ── Chart ── */
-            function renderChart() {
-                const games = [...dataByType[currentVariant]].reverse();
-                if (!games.length) return;
-
-                const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-                const gridColor = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.06)';
-                const labelClr = isDark ? '#3d4a6a' : '#8a96b8';
-                const accentClr = isDark ? '#00ffaa' : '#007a44';
-
-                if (ratingChart) { ratingChart.destroy(); ratingChart = null; }
-                removeChartListeners();
-
-                const ctx = document.getElementById('ratingChart').getContext('2d');
-                const gradient = ctx.createLinearGradient(0, 0, 0, 270);
-                gradient.addColorStop(0, isDark ? 'rgba(0,255,170,0.15)' : 'rgba(0,122,68,0.12)');
-                gradient.addColorStop(1, 'rgba(0,0,0,0)');
-
-                const effectiveAgg = (currentAgg === 'game' && games.length > PER_GAME_CROWDED) ? 'day' : currentAgg;
-
-                if (currentAgg === 'game') {
-                    const labels = games.map(g => new Date(g.timestamp).toISOString().split('T')[0]);
-                    const ratings = games.map(g => g.rating);
-                    const ptClrs = games.map(g => g.result === 'win' ? '#34d878' : g.result === 'loss' ? '#ff5566' : '#8b96b8');
-
-                    ratingChart = new Chart(ctx, {
-                        type: 'line',
-                        data: {
-                            labels,
-                            datasets: [{
-                                data: ratings, borderColor: accentClr, borderWidth: 2,
-                                pointBackgroundColor: ptClrs, pointRadius: 3.5, pointHoverRadius: 6,
-                                tension: 0, fill: true, backgroundColor: gradient
-                            }]
-                        },
-                        options: chartOptions(gridColor, labelClr)
-                    });
-                    attachRawTooltip(games);
-
-                } else {
-                    const buckets = aggregateGames(games, effectiveAgg);
-                    const ptClrs = buckets.map(b =>
-                        b.wins > b.losses && b.wins > b.draws ? '#34d878' :
-                            b.losses > b.wins && b.losses > b.draws ? '#ff5566' : '#8b96b8'
-                    );
-
-                    ratingChart = new Chart(ctx, {
-                        type: 'line',
-                        data: {
-                            labels: buckets.map(b => b.key),
-                            datasets: [
-                                {
-                                    label: 'Range', data: buckets.map(b => b.maxRating),
-                                    borderColor: 'transparent', pointRadius: 0, fill: '+1',
-                                    backgroundColor: isDark ? 'rgba(0,255,170,0.06)' : 'rgba(0,122,68,0.06)',
-                                    tension: .3, order: 2
-                                },
-                                {
-                                    label: 'Min', data: buckets.map(b => b.minRating),
-                                    borderColor: 'transparent', pointRadius: 0, fill: false, tension: .3, order: 3
-                                },
-                                {
-                                    label: 'Avg Rating', data: buckets.map(b => b.avgRating),
-                                    borderColor: accentClr, borderWidth: 2.5,
-                                    pointBackgroundColor: ptClrs, pointRadius: 4, pointHoverRadius: 7,
-                                    tension: .3, fill: false, order: 1
-                                }
-                            ]
-                        },
-                        options: chartOptions(gridColor, labelClr)
-                    });
-                    attachAggTooltip(buckets, effectiveAgg);
+            /* games must be oldest → newest */
+            function aggregate(list, agg) {
+                const out = [];
+                let cur = null;
+                for (const g of list) {
+                    const key = bucketKey(g.timestamp, agg);
+                    if (!cur || cur.key !== key) {
+                        cur = { key, sum: 0, count: 0, wins: 0, losses: 0, draws: 0, max: -Infinity, min: Infinity, close: 0 };
+                        out.push(cur);
+                    }
+                    const r = after(g);
+                    cur.sum += r; cur.count++; cur[g.result === 'win' ? 'wins' : g.result === 'loss' ? 'losses' : 'draws']++;
+                    if (r > cur.max) cur.max = r;
+                    if (r < cur.min) cur.min = r;
+                    cur.close = r;
                 }
+                out.forEach(b => b.avg = Math.round(b.sum / b.count));
+                return out;
             }
 
-            function chartOptions(gridColor, labelColor) {
-                return {
-                    responsive: true, maintainAspectRatio: false,
-                    interaction: { mode: 'index', intersect: false },
-                    plugins: { legend: { display: false }, tooltip: { enabled: false } },
-                    scales: {
-                        x: { grid: { color: gridColor }, ticks: { color: labelColor, maxTicksLimit: 14, font: { family: 'JetBrains Mono', size: 10 } } },
-                        y: { grid: { color: gridColor }, ticks: { color: labelColor, font: { family: 'JetBrains Mono', size: 10 } } }
-                    }
-                };
+            /* ───────── Header / profile ───────── */
+            function renderLastUpdated() {
+                const ts = Math.max(profiles[S.user]?.lastUpdated || 0, data[S.user].lastUpdated || 0);
+                const el = $('lastUpdated');
+                el.textContent = 'Synced ' + timeAgo(ts);
+                el.title = new Date(ts).toLocaleString();
             }
 
-            /* stored refs so we can remove on rebuild */
-            let _chartMM = null, _chartML = null;
-            function removeChartListeners() {
-                const canvas = document.getElementById('ratingChart');
-                if (_chartMM) canvas.removeEventListener('mousemove', _chartMM);
-                if (_chartML) canvas.removeEventListener('mouseleave', _chartML);
-            }
+            function renderProfile() {
+                const entry = profiles[S.user];
+                const el = $('profileCard');
+                if (!entry) { el.innerHTML = `<div class="muted">No profile data for ${esc(S.user)}</div>`; return; }
+                const p = entry.profile, pp = p.profile || {}, c = p.count || {};
+                const hours = Math.floor((p.playTime?.total || 0) / 3600);
+                const winPct = c.all ? ((c.win / c.all) * 100).toFixed(1) : '—';
+                const years = ((Date.now() - p.createdAt) / DAY / 365.25).toFixed(1);
+                const stat = (label, value, cls = '') =>
+                    `<div><div class="profile-stat-label">${label}</div><div class="profile-stat-value ${cls}">${value}</div></div>`;
 
-            function attachRawTooltip(games) {
-                const tooltipEl = document.getElementById('chartTooltip');
-                const canvas = document.getElementById('ratingChart');
-                _chartMM = (e) => {
-                    const pts = ratingChart.getElementsAtEventForMode(e, 'nearest', { intersect: false }, false);
-                    if (!pts.length) { tooltipEl.classList.remove('visible'); return; }
-                    const game = games[pts[0].index];
-                    if (!game) { tooltipEl.classList.remove('visible'); return; }
-                    const rc = `ct-result-${game.result}`;
-                    const rating = game.rating + (game?.ratingDiff || 0);
-                    let ratingHtml = `<div class="ct-rating">${rating}</div>`;
-                    if (game.rated) {
-                        const diff = game.ratingDiff;
-                        const sign = diff > 0 ? '+' : '';
-                        const diffColor = diff > 0 ? 'var(--win)' : diff < 0 ? 'var(--loss)' : 'var(--draw)';
-                        ratingHtml += `<div style="font-size:11px;margin-top:2px;color:${diffColor};text-transform:lowercase;">${sign}${diff}</div>`;
-                    }
-                    const dateStr = new Date(game.timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-                    tooltipEl.innerHTML = `
-                        <div style="display:flex;">${ratingHtml}</div>
-                        <div class="ct-sub">vs <a href="https://lichess.org/@/${game.oppN}" target="_blank">${game.oppN}</a> (${game.oppR})</div>
-                        <div class="${rc}" style="margin-top:5px;font-size:11px;">${game.result.toUpperCase()} · <a href="https://lichess.org/${game.id}" target="_blank">${game.id}</a></div>
-                        <div style="color:var(--text3);font-size:10px;margin-top:3px;">${dateStr} · ${game.clock}</div>
-                    `;
-                    positionTooltip(tooltipEl, e);
-                };
-                _chartML = () => tooltipEl.classList.remove('visible');
-                canvas.addEventListener('mousemove', _chartMM);
-                canvas.addEventListener('mouseleave', _chartML);
-            }
-
-            function attachAggTooltip(buckets, agg) {
-                const tooltipEl = document.getElementById('chartTooltip');
-                const canvas = document.getElementById('ratingChart');
-                _chartMM = (e) => {
-                    const pts = ratingChart.getElementsAtEventForMode(e, 'nearest', { intersect: false }, false);
-                    if (!pts.length) { tooltipEl.classList.remove('visible'); return; }
-                    const b = buckets[pts[0].index];
-                    if (!b) { tooltipEl.classList.remove('visible'); return; }
-                    const label = agg === 'week' ? `Week of ${b.key}` : b.key;
-                    const wr = ((b.wins / b.count) * 100).toFixed(0);
-                    tooltipEl.innerHTML = `
-                        <div class="ct-rating">${b.avgRating} <span style="font-size:12px;color:var(--text3)">avg</span></div>
-                        <div class="ct-sub" style="margin-bottom:7px;">${label} · ${b.count} games</div>
-                        <div style="font-size:11px;display:flex;gap:12px;">
-                            <span class="ct-result-win">▲ ${b.wins}W</span>
-                            <span class="ct-result-loss">▼ ${b.losses}L</span>
-                            <span class="ct-result-draw">= ${b.draws}D</span>
+                el.innerHTML = `
+                    <div class="profile-id">
+                        <div class="profile-avatar"><img src="https://i.imgur.com/d8IPBKz.png" alt=""></div>
+                        <div>
+                            <div class="profile-name"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.username)}</a>
+                                <span style="font-size:15px">${flagEmoji(pp.flag)}</span></div>
+                            <div class="profile-meta">${[pp.realName, pp.location].filter(Boolean).map(esc).join(' · ') || 'Lichess player'}</div>
                         </div>
-                        <div style="color:var(--text3);font-size:10px;margin-top:5px;">Win rate ${wr}% · Range ${b.minRating}–${b.maxRating}</div>
-                    `;
-                    positionTooltip(tooltipEl, e);
-                };
-                _chartML = () => tooltipEl.classList.remove('visible');
-                canvas.addEventListener('mousemove', _chartMM);
-                canvas.addEventListener('mouseleave', _chartML);
+                    </div>
+                    <div class="profile-stats">
+                        ${stat('All games', fmt(c.all || 0))}
+                        ${stat('Wins', fmt(c.win || 0), 'win')}
+                        ${stat('Losses', fmt(c.loss || 0), 'loss')}
+                        ${stat('Draws', fmt(c.draw || 0), 'draw')}
+                        ${stat('Win rate', winPct + '%')}
+                        ${stat('Puzzles', p.perfs?.puzzle?.rating || '—')}
+                        ${stat('Time played', fmt(hours) + 'h')}
+                        ${stat('Member', years + 'y')}
+                    </div>`;
             }
 
-            function positionTooltip(el, e) {
-                el.classList.add('visible');
-                let tx = e.clientX + 16, ty = e.clientY - 16;
-                if (tx + 220 > window.innerWidth) tx = e.clientX - 225;
-                el.style.left = tx + 'px';
-                el.style.top = ty + 'px';
+            function renderVariantTabs() {
+                const el = $('variantSelector');
+                const present = VARIANTS.filter(v => cache[v].desc.length);
+                el.innerHTML = present.map(v =>
+                    `<button class="variant-btn${v === S.variant ? ' active' : ''}" data-variant="${v}">
+                        ${VARIANT_LABELS[v]}<span class="count">${fmt(cache[v].desc.length)}</span></button>`
+                ).join('') || '<span class="muted" style="padding:6px">No games recorded</span>';
             }
 
-            /* ── Agg toggle ── */
-            function setAgg(agg) {
-                currentAgg = agg;
-                document.querySelectorAll('.agg-btn').forEach(b => {
-                    b.classList.toggle('active', b.dataset.agg === agg);
-                });
-            }
-
-            document.getElementById('aggToggle').addEventListener('click', e => {
-                const btn = e.target.closest('.agg-btn');
-                if (!btn) return;
-                setAgg(btn.dataset.agg);
-                renderChart();
+            $('variantSelector').addEventListener('click', e => {
+                const btn = e.target.closest('.variant-btn');
+                if (!btn || btn.dataset.variant === S.variant) return;
+                setVariant(btn.dataset.variant);
             });
 
-            /* ── Form Strip ── */
-            function renderFormStrip() {
-                const games = dataByType[currentVariant].slice(0, 30);
-                const strip = document.getElementById('formStrip');
-                strip.innerHTML = '';
-                games.forEach(g => {
-                    const sq = document.createElement('div');
-                    sq.className = 'form-sq ' + g.result;
-                    sq.title = `${g.oppN} (${g.oppR}) — ${g.result}`;
-                    sq.textContent = g.result === 'win' ? 'W' : g.result === 'loss' ? 'L' : 'D';
-                    sq.addEventListener('click', () => {
-                        const row = document.querySelector(`tr[data-id="${g.id}"]`);
-                        if (row) { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); row.click(); }
-                    });
-                    strip.appendChild(sq);
-                });
-            }
+            /* ───────── Stats ───────── */
+            function renderStats() {
+                const list = games();
+                const el = $('statsBar');
+                if (!list.length) { el.innerHTML = '<div class="stat-card empty">No games recorded for this variant.</div>'; return; }
 
-            /* ── Game Table ── */
-            function renderTable() {
-                const games = dataByType[currentVariant];
-                const tbody = document.getElementById('gamesBody');
-                tbody.innerHTML = '';
-                games.forEach((game, idx) => {
-                    const moveCount = game.moves.trim().split(/\s+/).length;
-                    const dateStr = new Date(game.timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-                    const tr = document.createElement('tr');
-                    tr.dataset.id = game.id;
-                    tr.innerHTML = `
-          <td style="color:var(--text3)">${idx + 1}</td>
-          <td><a href="https://lichess.org/${game.id}" target="_blank" onclick="event.stopPropagation()">${game.id}</a></td>
-          <td>${game.rated ? '✓' : '—'}</td>
-          <td><span class="color-dot ${game.color}"></span>${game.color}</td>
-          <td class="my-rating">${game.rating}</td>
-          <td><a href="https://lichess.org/@/${game.oppN}" target="_blank" onclick="event.stopPropagation()">${game.oppN}</a></td>
-          <td>${game.oppR}</td>
-          <td class="result-${game.result}">${game.result}</td>
-          <td>${game.clock}</td>
-          <td style="color:var(--text3)">${moveCount} ply</td>
-          <td style="color:var(--text3)">${dateStr}</td>
-        `;
-                    tr.addEventListener('click', () => toggleMoves(game, tr));
-                    tbody.appendChild(tr);
-                });
-            }
-
-            /* ── Move Expander ── */
-            function toggleMoves(game, tr) {
-                if (expandedRow) {
-                    expandedRow.remove();
-                    expandedRow = null;
-                    document.querySelectorAll('tbody tr.expanded').forEach(r => r.classList.remove('expanded'));
-                }
-                if (tr.dataset.expanded === '1') { tr.dataset.expanded = '0'; return; }
-                document.querySelectorAll('tbody tr').forEach(r => r.dataset.expanded = '0');
-                tr.dataset.expanded = '1';
-                tr.classList.add('expanded');
-
-                const moveTokens = game.moves.trim().split(/\s+/);
-                const chess = new Chess();
-                const fens = [chess.fen()];
-                moveTokens.forEach(mv => { try { chess.move(mv, { sloppy: true }); fens.push(chess.fen()); } catch (e) { } });
-
-                const expRow = document.createElement('tr');
-                expRow.className = 'moves-row';
-                const td = document.createElement('td');
-                td.colSpan = 11;
-
-                const expDiv = document.createElement('div');
-                expDiv.className = 'moves-expander';
-                expDiv.innerHTML = `
-        <div class="moves-header">
-          <span style="color:var(--text2);font-size:11px;">${game.oppN} (${game.oppR}) · ${game.clock} · ${game.color} · ${game.result}</span>
-          <a href="https://lichess.org/${game.id}" target="_blank" style="font-size:11px;">Open on Lichess ↗</a>
-        </div>
-        <div class="moves-layout">
-          <div class="moves-list" id="movesList-${game.id}"></div>
-          <div class="board-panel">
-            <div class="board-coords">
-              <div class="board-ranks">8<br>7<br>6<br>5<br>4<br>3<br>2<br>1</div>
-              <div id="mini-board-${game.id}" class="uni-board"></div>
-              <div></div>
-              <div class="board-files">a<span></span>b<span></span>c<span></span>d<span></span>e<span></span>f<span></span>g<span></span>h</div>
-            </div>
-            <div class="board-info" id="board-info-${game.id}">Starting position</div>
-          </div>
-        </div>
-      `;
-                td.appendChild(expDiv);
-                expRow.appendChild(td);
-                tr.after(expRow);
-                expandedRow = expRow;
-
-                const boardId = `mini-board-${game.id}`;
-                renderUniBoard(boardId, fens[0], null);
-
-                const movesListEl = document.getElementById(`movesList-${game.id}`);
-                const infoEl = document.getElementById(`board-info-${game.id}`);
-                let activeMoveEl = null;
-
-                const startToken = document.createElement('span');
-                startToken.className = 'move-token active';
-                startToken.textContent = 'start';
-                startToken.addEventListener('click', () => {
-                    renderUniBoard(boardId, fens[0], null);
-                    infoEl.textContent = 'Starting position';
-                    if (activeMoveEl) activeMoveEl.classList.remove('active');
-                    startToken.classList.add('active');
-                    activeMoveEl = startToken;
-                });
-                movesListEl.appendChild(startToken);
-                activeMoveEl = startToken;
-
-                let fenIdx = 1;
-                moveTokens.forEach((mv, i) => {
-                    const span = document.createElement('span');
-                    span.className = 'move-token';
-                    const moveNum = Math.floor(i / 2) + 1;
-                    const side = i % 2 === 0 ? 'White' : 'Black';
-                    span.innerHTML = `<span class="move-num">${moveNum}${i % 2 === 0 ? '.' : '....'}  </span>${mv}`;
-                    const capturedFen = fens[fenIdx] || fens[fens.length - 1];
-                    span.addEventListener('mouseenter', () => {
-                        renderUniBoard(boardId, capturedFen, null);
-                        infoEl.textContent = `Move ${moveNum} (${side}): ${mv}`;
-                    });
-                    span.addEventListener('click', () => {
-                        renderUniBoard(boardId, capturedFen, null);
-                        infoEl.textContent = `Move ${moveNum} (${side}): ${mv}`;
-                        if (activeMoveEl) activeMoveEl.classList.remove('active');
-                        span.classList.add('active');
-                        activeMoveEl = span;
-                    });
-                    movesListEl.appendChild(span);
-                    fenIdx++;
-                });
-            }
-
-            /* ── Mini Board ── */
-            function renderUniBoard(boardId, fen, lastMove) {
-                const el = document.getElementById(boardId);
-                if (!el) return;
-                el.innerHTML = '';
-                fen.split(' ')[0].split('/').forEach((rankStr, rankIdx) => {
-                    const rankNum = 8 - rankIdx;
-                    const cells = [];
-                    for (const ch of rankStr) {
-                        if (/\d/.test(ch)) for (let k = 0; k < parseInt(ch); k++) cells.push(null);
-                        else cells.push(ch);
+                const perf = profiles[S.user]?.profile?.perfs?.[S.variant] || {};
+                let w = 0, l = 0, d = 0, peak = -Infinity, peakTs = 0, oppSum = 0, oppN = 0, rated = 0;
+                const byColor = { white: [0, 0], black: [0, 0] };
+                for (const g of list) {
+                    if (g.result === 'win') w++; else if (g.result === 'loss') l++; else d++;
+                    if (g.rated) {
+                        rated++;
+                        const r = after(g);
+                        if (r > peak) { peak = r; peakTs = g.timestamp; }
                     }
-                    cells.forEach((piece, fileIdx) => {
-                        const fileChar = String.fromCharCode(97 + fileIdx);
-                        const sqName = fileChar + rankNum;
-                        const isLight = (rankIdx + fileIdx) % 2 === 0;
-                        let hlClass = '';
-                        if (lastMove && (sqName === lastMove.from || sqName === lastMove.to))
-                            hlClass = isLight ? ' hl-light' : ' hl-dark';
-                        const sqEl = document.createElement('div');
-                        sqEl.className = 'sq ' + (isLight ? 'light' : 'dark') + hlClass;
-                        if (piece) {
-                            const p = PIECE_UNICODE[piece];
-                            if (p) {
-                                const span = document.createElement('span');
-                                span.className = p.cls;
-                                span.textContent = p.sym;
-                                sqEl.appendChild(span);
+                    if (typeof g.oppR === 'number') { oppSum += g.oppR; oppN++; }
+                    byColor[g.color][1]++;
+                    if (g.result === 'win') byColor[g.color][0]++;
+                }
+                const n = list.length;
+                const pct = x => ((x / n) * 100).toFixed(1);
+                const colorPct = c => byColor[c][1] ? Math.round(byColor[c][0] / byColor[c][1] * 100) + '%' : '—';
+
+                /* current streak (newest first) and best win streak */
+                let streak = 0; const sRes = list[0].result;
+                for (const g of list) { if (g.result === sRes) streak++; else break; }
+                let best = 0, run = 0;
+                for (const g of list) { run = g.result === 'win' ? run + 1 : 0; if (run > best) best = run; }
+
+                const prog = perf.prog || 0;
+                const progCls = prog > 0 ? 'pos' : prog < 0 ? 'neg' : 'neu';
+                const sCls = sRes === 'win' ? 'pos' : sRes === 'loss' ? 'neg' : 'neu';
+                const card = (label, value, sub) =>
+                    `<div class="stat-card"><div class="stat-label">${label}</div><div class="stat-value">${value}</div>${sub}</div>`;
+
+                el.innerHTML =
+                    card('Rating', `${perf.rating || '—'}${perf.prov ? '<span class="muted" style="font-size:14px">?</span>' : ''}`,
+                        `<div class="stat-sub"><span class="${progCls}">${prog > 0 ? '+' : ''}${prog}</span> recent progress</div>`) +
+                    card('Peak', peak > 0 ? peak : '—',
+                        `<div class="stat-sub">${peakTs ? dateFmt.format(peakTs) : 'no rated games'}</div>`) +
+                    card('Games', fmt(n), `<div class="stat-sub">${fmt(rated)} rated · opp ~${oppN ? Math.round(oppSum / oppN) : '—'}</div>`) +
+                    card('Score', pct(w) + '<span class="muted" style="font-size:14px">%</span>',
+                        `<div class="wdl-bar" title="${w} W · ${d} D · ${l} L"><span class="w" style="width:${pct(w)}%"></span><span class="d" style="width:${pct(d)}%"></span><span class="l" style="width:${pct(l)}%"></span></div>
+                         <div class="stat-sub"><span class="pos">${fmt(w)}W</span> · <span class="neu">${fmt(d)}D</span> · <span class="neg">${fmt(l)}L</span></div>`) +
+                    card('By color', `${colorPct('white')} <span class="muted" style="font-size:14px">/</span> ${colorPct('black')}`,
+                        `<div class="stat-sub">white / black win rate</div>`) +
+                    card('Streak', `<span class="${sCls}">${streak}${sRes[0].toUpperCase()}</span>`,
+                        `<div class="stat-sub">best win run: ${best}</div>`);
+            }
+
+            /* ───────── Chart ───────── */
+            function chartData() {
+                let asc = games().slice().reverse();
+                if (S.range) {
+                    const from = Date.now() - S.range * DAY;
+                    asc = asc.filter(g => g.timestamp >= from);
+                }
+                return asc;
+            }
+
+            function autoAgg(count) {
+                return count <= 300 ? 'game' : count <= 1500 ? 'day' : count <= 5000 ? 'week' : 'month';
+            }
+
+            function setAggButtons() {
+                document.querySelectorAll('#aggToggle button').forEach(b => b.classList.toggle('active', b.dataset.agg === S.agg));
+                document.querySelectorAll('#rangeToggle button').forEach(b => b.classList.toggle('active', +b.dataset.range === S.range));
+            }
+
+            function renderChart() {
+                const asc = chartData();
+                if (S.aggAuto) S.agg = autoAgg(asc.length);
+                setAggButtons();
+                hideTooltip();
+
+                if (chart) { chart.destroy(); chart = null; }
+                $('chartEmpty').classList.toggle('show', !asc.length);
+                $('chartSub').textContent = asc.length ? `${fmt(asc.length)} games` : '';
+                if (!asc.length) { chartGames = []; return; }
+
+                const dark = isDark();
+                const accent = css('--accent');
+                const grid = dark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.06)';
+                const label = css('--text3');
+                const resClr = { win: css('--win'), loss: css('--loss'), draw: css('--draw') };
+                const ctx = $('ratingChart').getContext('2d');
+                const grad = ctx.createLinearGradient(0, 0, 0, 300);
+                grad.addColorStop(0, dark ? 'rgba(0,255,170,0.18)' : 'rgba(0,122,68,0.14)');
+                grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+                let datasets, labelOf;
+                if (S.agg === 'game') {
+                    chartGames = asc;
+                    const many = asc.length > POINT_LIMIT;
+                    labelOf = i => dateFmt.format(asc[i].timestamp);
+                    datasets = [{
+                        data: asc.map((g, i) => ({ x: i, y: after(g) })),
+                        borderColor: accent, borderWidth: many ? 1.5 : 2,
+                        backgroundColor: grad, fill: true, tension: 0,
+                        pointRadius: many ? 0 : 3,
+                        pointHoverRadius: 5,
+                        pointBackgroundColor: many ? accent : asc.map(g => resClr[g.result]),
+                        pointBorderWidth: 0
+                    }];
+                } else {
+                    const key = S.agg + ':' + S.range;
+                    const cv = cache[S.variant].aggs;
+                    const buckets = cv[key] || (cv[key] = aggregate(asc, S.agg));
+                    chartGames = buckets;
+                    labelOf = i => buckets[i] ? (S.agg === 'week' ? 'Wk ' : '') + buckets[i].key : '';
+                    const many = buckets.length > POINT_LIMIT;
+                    const domClr = b => b.wins >= b.losses ? (b.wins > b.losses ? resClr.win : resClr.draw) : resClr.loss;
+                    datasets = [
+                        { data: buckets.map((b, i) => ({ x: i, y: b.max })), borderWidth: 0, pointRadius: 0, fill: '+1', backgroundColor: dark ? 'rgba(0,255,170,0.07)' : 'rgba(0,122,68,0.07)', tension: .3 },
+                        { data: buckets.map((b, i) => ({ x: i, y: b.min })), borderWidth: 0, pointRadius: 0, fill: false, tension: .3 },
+                        {
+                            data: buckets.map((b, i) => ({ x: i, y: b.avg })),
+                            borderColor: accent, borderWidth: 2.2, tension: .3, fill: false,
+                            pointRadius: many ? 0 : 3.5, pointHoverRadius: 6, pointBorderWidth: 0,
+                            pointBackgroundColor: many ? accent : buckets.map(domClr)
+                        }
+                    ];
+                }
+
+                const n = chartGames.length;
+                chart = new Chart(ctx, {
+                    type: 'line',
+                    data: { datasets },
+                    options: {
+                        animation: false,
+                        parsing: false,
+                        normalized: true,
+                        spanGaps: true,
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        events: [],  // we handle hover ourselves (much cheaper)
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { enabled: false },
+                            decimation: { enabled: n > DECIMATE_LIMIT, algorithm: 'lttb', samples: 900 }
+                        },
+                        scales: {
+                            x: {
+                                type: 'linear', min: 0, max: Math.max(n - 1, 1),
+                                grid: { color: grid, drawTicks: false },
+                                border: { display: false },
+                                ticks: {
+                                    color: label, maxTicksLimit: 8, padding: 8, maxRotation: 0,
+                                    font: { family: 'JetBrains Mono', size: 10 },
+                                    callback: v => Number.isInteger(v) ? labelOf(v) : ''
+                                }
+                            },
+                            y: {
+                                grid: { color: grid, drawTicks: false },
+                                border: { display: false },
+                                ticks: { color: label, padding: 8, font: { family: 'JetBrains Mono', size: 10 } }
                             }
                         }
-                        el.appendChild(sqEl);
-                    });
+                    }
                 });
             }
 
-            /* ── Theme ── */
-            function initTheme() {
-                const saved = localStorage.getItem('lichess-dash-theme') || 'dark';
-                document.documentElement.setAttribute('data-theme', saved);
-                document.getElementById('themeToggle').textContent = saved === 'dark' ? '☀' : '☾';
+            /* hover: map mouse x → index directly, throttled to one frame */
+            const tip = $('chartTooltip');
+            let hoverRaf = 0, lastEvt = null, lastIdx = -1;
+            const canvas = $('ratingChart');
+
+            canvas.addEventListener('mousemove', e => {
+                lastEvt = e;
+                if (!hoverRaf) hoverRaf = requestAnimationFrame(onHover);
+            });
+            canvas.addEventListener('mouseleave', hideTooltip);
+
+            function hideTooltip() {
+                tip.classList.remove('visible');
+                lastIdx = -1;
+                if (chart && chart.getActiveElements().length) { chart.setActiveElements([]); chart.update('none'); }
             }
 
-            document.getElementById('themeToggle').addEventListener('click', () => {
-                const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            function onHover() {
+                hoverRaf = 0;
+                if (!chart || !chartGames.length || !lastEvt) return;
+                const rect = canvas.getBoundingClientRect();
+                const x = lastEvt.clientX - rect.left;
+                const area = chart.chartArea;
+                if (x < area.left - 4 || x > area.right + 4) { hideTooltip(); return; }
+                const idx = Math.max(0, Math.min(chartGames.length - 1, Math.round(chart.scales.x.getValueForPixel(x))));
+                positionTip(lastEvt);
+                if (idx === lastIdx) return;
+                lastIdx = idx;
+
+                const dsIndex = chart.data.datasets.length - 1;
+                /* when the line is downsampled, the drawn points are a subset: find the closest one */
+                const drawn = chart.data.datasets[dsIndex].data;
+                let ptIdx = idx;
+                if (drawn.length !== chartGames.length) {
+                    let lo = 0, hi = drawn.length - 1;
+                    while (lo < hi) { const mid = (lo + hi) >> 1; if (drawn[mid].x < idx) lo = mid + 1; else hi = mid; }
+                    ptIdx = lo > 0 && Math.abs(drawn[lo - 1].x - idx) < Math.abs(drawn[lo].x - idx) ? lo - 1 : lo;
+                }
+                chart.setActiveElements([{ datasetIndex: dsIndex, index: ptIdx }]);
+                chart.update('none');
+
+                const it = chartGames[idx];
+                if (S.agg === 'game') {
+                    const diff = it.ratingDiff;
+                    const dCls = diff > 0 ? 'pos' : diff < 0 ? 'neg' : 'neu';
+                    tip.innerHTML = `
+                        <div class="ct-rating">${after(it)}${it.rated && diff != null ? ` <span class="${dCls}" style="font-size:12px">${diff > 0 ? '+' : ''}${diff}</span>` : ''}</div>
+                        <div class="ct-sub">vs ${esc(it.oppN)} (${esc(it.oppR)})</div>
+                        <div class="ct-row"><span class="pill ${it.result}">${it.result}</span><span class="muted">${esc(it.clock)}${it.rated ? '' : ' · casual'}</span></div>
+                        <div class="muted" style="margin-top:6px">${dateFmt.format(it.timestamp)} · ${timeFmt.format(it.timestamp)}</div>`;
+                } else {
+                    const wr = Math.round(it.wins / it.count * 100);
+                    tip.innerHTML = `
+                        <div class="ct-rating">${it.avg} <span class="muted" style="font-size:11px">avg</span></div>
+                        <div class="ct-sub">${S.agg === 'week' ? 'Week of ' : ''}${it.key} · ${it.count} game${it.count > 1 ? 's' : ''}</div>
+                        <div class="ct-row"><span class="pos">${it.wins}W</span><span class="neu">${it.draws}D</span><span class="neg">${it.losses}L</span><span class="muted">${wr}%</span></div>
+                        <div class="muted" style="margin-top:6px">Range ${it.min}–${it.max} · close ${it.close}</div>`;
+                }
+            }
+
+            function positionTip(e) {
+                tip.classList.add('visible');
+                const w = tip.offsetWidth || 190;
+                let tx = e.clientX + 16, ty = e.clientY - 20;
+                if (tx + w > window.innerWidth - 8) tx = e.clientX - w - 16;
+                tip.style.transform = `translate(${tx}px, ${ty}px)`;
+            }
+
+            $('aggToggle').addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                S.agg = b.dataset.agg; S.aggAuto = false; renderChart();
+            });
+            $('rangeToggle').addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                S.range = +b.dataset.range; renderChart();
+            });
+
+            /* ───────── Form strip ───────── */
+            function renderForm() {
+                const list = games().slice(0, 30);
+                $('formStrip').innerHTML = list.length
+                    ? list.map(g => `<button class="form-sq ${g.result}" data-id="${g.id}" title="${esc(g.oppN)} (${esc(g.oppR)}) · ${g.result} · ${dateFmt.format(g.timestamp)}">${g.result[0].toUpperCase()}</button>`).join('')
+                    : '<span class="muted">No games yet</span>';
+            }
+
+            $('formStrip').addEventListener('click', e => {
+                const b = e.target.closest('.form-sq'); if (!b) return;
+                /* reset table to newest-first so the game is on page 1 */
+                S.filter = { opp: '', result: '', color: '', rated: false };
+                $('fOpp').value = ''; $('fResult').value = ''; $('fColor').value = ''; $('fRated').checked = false;
+                S.sort = 'date'; S.asc = false;
+                buildView();
+                const i = S.view.findIndex(g => g.id === b.dataset.id);
+                S.page = Math.floor(Math.max(i, 0) / PAGE_SIZE);
+                S.openId = b.dataset.id;
+                renderTable();
+                document.querySelector(`tr[data-id="${b.dataset.id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            /* ───────── Table ───────── */
+            const SORTERS = {
+                date: g => g.timestamp,
+                rating: g => g.rating,
+                oppR: g => typeof g.oppR === 'number' ? g.oppR : -1,
+                opp: g => (g.oppN || '').toLowerCase(),
+                moves: plies,
+                result: g => g.result === 'win' ? 2 : g.result === 'draw' ? 1 : 0
+            };
+
+            function buildView() {
+                const f = S.filter, q = f.opp.trim().toLowerCase();
+                let v = games().filter(g =>
+                    (!f.result || g.result === f.result) &&
+                    (!f.color || g.color === f.color) &&
+                    (!f.rated || g.rated) &&
+                    (!q || (g.oppN || '').toLowerCase().includes(q)));
+                if (!(S.sort === 'date' && !S.asc)) {
+                    const key = SORTERS[S.sort];
+                    const dir = S.asc ? 1 : -1;
+                    v = v.map(g => [key(g), g]).sort((a, b) => a[0] < b[0] ? -dir : a[0] > b[0] ? dir : 0).map(x => x[1]);
+                }
+                S.view = v;
+                const pages = Math.max(1, Math.ceil(v.length / PAGE_SIZE));
+                if (S.page >= pages) S.page = pages - 1;
+            }
+
+            function rowHtml(g) {
+                const diff = g.ratingDiff;
+                const diffHtml = g.rated && diff != null
+                    ? `<span class="diff ${diff > 0 ? 'pos' : diff < 0 ? 'neg' : 'neu'}">${diff > 0 ? '+' : ''}${diff}</span>` : '';
+                return `<tr class="game-row" data-id="${g.id}">
+                    <td title="${timeFmt.format(g.timestamp)}">${dateFmt.format(g.timestamp)}</td>
+                    <td><span class="color-dot ${g.color}" title="${g.color}"></span></td>
+                    <td><span class="pill ${g.result}">${g.result}</span></td>
+                    <td class="num">${g.rating}${diffHtml}</td>
+                    <td><a href="https://lichess.org/@/${encodeURIComponent(g.oppN)}" target="_blank" rel="noopener">${esc(g.oppN)}</a></td>
+                    <td class="num">${esc(g.oppR)}</td>
+                    <td>${esc(g.clock)}${g.rated ? '' : '<span class="tag">casual</span>'}</td>
+                    <td class="num">${Math.ceil(plies(g) / 2)}</td>
+                    <td><a href="https://lichess.org/${g.id}" target="_blank" rel="noopener">${g.id}</a></td>
+                </tr>`;
+            }
+
+            function renderTable() {
+                const total = S.view.length;
+                const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+                const start = S.page * PAGE_SIZE;
+                const slice = S.view.slice(start, start + PAGE_SIZE);
+                viewer = null;
+
+                $('gamesBody').innerHTML = slice.length
+                    ? slice.map(rowHtml).join('')
+                    : `<tr><td colspan="9" class="empty">${games().length ? 'No games match these filters' : 'No games recorded for this variant'}</td></tr>`;
+
+                $('tableSub').textContent = total === games().length ? `${fmt(total)} games` : `${fmt(total)} of ${fmt(games().length)} games`;
+                $('pageInfo').textContent = total ? `Showing ${fmt(start + 1)}–${fmt(start + slice.length)} of ${fmt(total)}` : '';
+                $('pageNum').textContent = `${S.page + 1} / ${pages}`;
+                $('pgFirst').disabled = $('pgPrev').disabled = S.page === 0;
+                $('pgLast').disabled = $('pgNext').disabled = S.page >= pages - 1;
+
+                document.querySelectorAll('#tableHead th[data-sort]').forEach(th => {
+                    th.classList.toggle('sorted', th.dataset.sort === S.sort);
+                    th.classList.toggle('asc', th.dataset.sort === S.sort && S.asc);
+                });
+
+                if (S.openId) {
+                    const tr = document.querySelector(`tr.game-row[data-id="${S.openId}"]`);
+                    if (tr) openViewer(tr); else S.openId = null;
+                }
+            }
+
+            function goPage(p) {
+                S.page = p; S.openId = null; renderTable();
+                $('gameLog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            $('pgFirst').onclick = () => goPage(0);
+            $('pgPrev').onclick = () => goPage(S.page - 1);
+            $('pgNext').onclick = () => goPage(S.page + 1);
+            $('pgLast').onclick = () => goPage(Math.ceil(S.view.length / PAGE_SIZE) - 1);
+
+            $('tableHead').addEventListener('click', e => {
+                const th = e.target.closest('th[data-sort]'); if (!th) return;
+                if (S.sort === th.dataset.sort) S.asc = !S.asc;
+                else { S.sort = th.dataset.sort; S.asc = th.dataset.sort === 'opp'; }
+                S.page = 0; S.openId = null; buildView(); renderTable();
+            });
+
+            let searchT = 0;
+            const onFilter = () => {
+                S.filter = { opp: $('fOpp').value, result: $('fResult').value, color: $('fColor').value, rated: $('fRated').checked };
+                S.page = 0; S.openId = null; buildView(); renderTable();
+            };
+            $('fOpp').addEventListener('input', () => { clearTimeout(searchT); searchT = setTimeout(onFilter, 150); });
+            ['fResult', 'fColor', 'fRated'].forEach(id => $(id).addEventListener('change', onFilter));
+
+            $('gamesBody').addEventListener('click', e => {
+                if (e.target.closest('a')) return;
+                if (e.target.closest('.viewer-row')) return;
+                const tr = e.target.closest('tr.game-row'); if (!tr) return;
+                if (S.openId === tr.dataset.id) { closeViewer(); return; }
+                closeViewer();
+                S.openId = tr.dataset.id;
+                openViewer(tr);
+            });
+
+            /* ───────── Game viewer ───────── */
+            function closeViewer() {
+                document.querySelector('tr.viewer-row')?.remove();
+                document.querySelector('tr.game-row.expanded')?.classList.remove('expanded');
+                S.openId = null; viewer = null;
+            }
+
+            function openViewer(tr) {
+                const g = S.view.find(x => x.id === tr.dataset.id);
+                if (!g) return;
+                tr.classList.add('expanded');
+
+                const moves = g.moves ? g.moves.trim().split(/\s+/) : [];
+                const fens = [], lasts = [null];
+                let playable = 0;
+                if (BOARD_VARIANTS.has(g.type) && typeof Chess !== 'undefined') {
+                    const chess = new Chess();
+                    fens.push(chess.fen());
+                    for (const mv of moves) {
+                        const r = chess.move(mv, { sloppy: true });
+                        if (!r) break;
+                        fens.push(chess.fen()); lasts.push({ from: r.from, to: r.to }); playable++;
+                    }
+                }
+
+                let pairs = '';
+                for (let i = 0; i < moves.length; i += 2) {
+                    const btn = j => j < moves.length
+                        ? `<button class="mv" data-i="${j + 1}" ${j >= playable ? 'disabled' : ''}>${esc(moves[j])}</button>` : '<span></span>';
+                    pairs += `<div class="move-pair"><span class="move-num">${i / 2 + 1}.</span>${btn(i)}${btn(i + 1)}</div>`;
+                }
+
+                const row = document.createElement('tr');
+                row.className = 'viewer-row';
+                row.innerHTML = `<td colspan="9"><div class="viewer">
+                    <div class="viewer-head">
+                        <span>${g.color === 'white' ? '⚪' : '⚫'} vs <b>${esc(g.oppN)}</b> (${esc(g.oppR)}) · ${esc(g.clock)} · <span class="pill ${g.result}">${g.result}</span> · ${esc(g.status || '')}</span>
+                        <a href="https://lichess.org/${g.id}${g.color === 'black' ? '/black' : ''}" target="_blank" rel="noopener">Analyse on Lichess ↗</a>
+                    </div>
+                    <div class="moves-list">${pairs || '<span class="muted">No moves</span>'}</div>
+                    ${fens.length ? `
+                    <div class="board-panel">
+                        <div class="uni-board"></div>
+                        <div class="controls">
+                            <button class="icon-btn" data-nav="first" title="Start">⏮</button>
+                            <button class="icon-btn" data-nav="prev" title="Previous (←)">◀</button>
+                            <button class="icon-btn" data-nav="next" title="Next (→)">▶</button>
+                            <button class="icon-btn" data-nav="last" title="End">⏭</button>
+                        </div>
+                        <div class="board-info"></div>
+                        <div class="kbd-hint">← → to step through moves</div>
+                    </div>` : `<div class="board-panel"><div class="muted" style="width:264px;text-align:center;padding-top:40px">Board preview isn't available for ${VARIANT_LABELS[g.type] || g.type}.</div></div>`}
+                </div></td>`;
+                tr.after(row);
+
+                if (!fens.length) return;
+                viewer = { g, fens, lasts, moves, idx: 0, row, flip: g.color === 'black' };
+                row.querySelector('.moves-list').addEventListener('click', e => {
+                    const b = e.target.closest('.mv'); if (b && !b.disabled) showPly(+b.dataset.i);
+                });
+                row.querySelector('.board-panel .controls').addEventListener('click', e => {
+                    const b = e.target.closest('[data-nav]'); if (!b) return;
+                    const nav = b.dataset.nav, v = viewer;
+                    showPly(nav === 'first' ? 0 : nav === 'last' ? v.fens.length - 1 : v.idx + (nav === 'next' ? 1 : -1));
+                });
+                showPly(fens.length - 1);
+            }
+
+            function showPly(i) {
+                const v = viewer; if (!v) return;
+                i = Math.max(0, Math.min(v.fens.length - 1, i));
+                v.idx = i;
+                drawBoard(v.row.querySelector('.uni-board'), v.fens[i], v.lasts[i], v.flip);
+                v.row.querySelectorAll('.mv.active').forEach(b => b.classList.remove('active'));
+                const act = v.row.querySelector(`.mv[data-i="${i}"]`);
+                if (act) { act.classList.add('active'); act.scrollIntoView({ block: 'nearest' }); }
+                v.row.querySelector('.board-info').textContent = i === 0 ? 'Starting position'
+                    : `${Math.ceil(i / 2)}${i % 2 ? '.' : '…'} ${v.moves[i - 1]}  (${i}/${v.fens.length - 1})`;
+            }
+
+            document.addEventListener('keydown', e => {
+                if (!viewer || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+                if (e.key === 'ArrowRight') { showPly(viewer.idx + 1); e.preventDefault(); }
+                else if (e.key === 'ArrowLeft') { showPly(viewer.idx - 1); e.preventDefault(); }
+                else if (e.key === 'Home') { showPly(0); e.preventDefault(); }
+                else if (e.key === 'End') { showPly(viewer.fens.length - 1); e.preventDefault(); }
+                else if (e.key === 'Escape') closeViewer();
+            });
+
+            function drawBoard(el, fen, last, flip) {
+                const rows = fen.split(' ')[0].split('/');
+                let html = '';
+                for (let r = 0; r < 8; r++) {
+                    const rank = flip ? r : 7 - r;           // rank index 0 = rank 1
+                    const cells = [];
+                    for (const ch of rows[7 - rank]) {
+                        if (/\d/.test(ch)) for (let k = 0; k < +ch; k++) cells.push(null); else cells.push(ch);
+                    }
+                    for (let f = 0; f < 8; f++) {
+                        const file = flip ? 7 - f : f;
+                        const sq = String.fromCharCode(97 + file) + (rank + 1);
+                        const light = (file + rank) % 2 === 1;
+                        const pc = cells[file];
+                        const hl = last && (sq === last.from || sq === last.to) ? ' hl' : '';
+                        let inner = '';
+                        if (pc) inner += `<span class="${pc === pc.toUpperCase() ? 'wp' : 'bp'}">${PIECES[pc.toLowerCase()]}</span>`;
+                        if (f === 0) inner += `<span class="coord r">${rank + 1}</span>`;
+                        if (r === 7) inner += `<span class="coord f">${String.fromCharCode(97 + file)}</span>`;
+                        html += `<div class="sq ${light ? 'light' : 'dark'}${hl}">${inner}</div>`;
+                    }
+                }
+                el.innerHTML = html;
+            }
+
+            /* ───────── Theme ───────── */
+            function syncThemeIcon() { $('themeToggle').textContent = isDark() ? '☀' : '☾'; }
+            $('themeToggle').addEventListener('click', () => {
+                const next = isDark() ? 'light' : 'dark';
                 document.documentElement.setAttribute('data-theme', next);
-                localStorage.setItem('lichess-dash-theme', next);
-                document.getElementById('themeToggle').textContent = next === 'dark' ? '☀' : '☾';
+                try { localStorage.setItem('lichess-dash-theme', next); } catch (e) { }
+                syncThemeIcon();
                 renderChart();
             });
 
-            /* ── Render All ── */
-            function renderAll() {
-                expandedRow = null;
+            /* ───────── Wiring ───────── */
+            function setVariant(v) {
+                S.variant = v;
+                S.page = 0; S.openId = null; S.aggAuto = true;
+                document.querySelectorAll('.variant-btn').forEach(b => b.classList.toggle('active', b.dataset.variant === v));
                 renderStats();
                 renderChart();
-                renderFormStrip();
+                renderForm();
+                buildView();
                 renderTable();
             }
 
-            /* ── Boot ── */
-            init();
+            function setUser(u) {
+                S.user = u;
+                try { localStorage.setItem('lichess-dash-user', u); } catch (e) { }
+                buildCache();
+                /* keep the current variant if this player has games in it, else pick their most-played */
+                if (!S.variant || !cache[S.variant].desc.length) {
+                    S.variant = VARIANTS.reduce((a, b) => cache[b].desc.length > cache[a].desc.length ? b : a, 'bullet');
+                }
+                renderLastUpdated();
+                renderProfile();
+                renderVariantTabs();
+                setVariant(S.variant);
+            }
 
+            $('userName').addEventListener('change', e => setUser(e.target.value));
+
+            syncThemeIcon();
+            setUser(S.user);
+            setInterval(renderLastUpdated, 60000);
         })();
     </script>
 </body>
