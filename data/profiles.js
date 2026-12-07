@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1796634269822,
+    "lastUpdated": 1796683652062,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -13,10 +13,10 @@ const profiles = {
           "prov": true
         },
         "bullet": {
-          "games": 8188,
-          "rating": 2044,
+          "games": 8189,
+          "rating": 2047,
           "rd": 46,
-          "prog": 42
+          "prog": 39
         },
         "blitz": {
           "games": 2519,
@@ -129,18 +129,18 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1796632016381,
+      "seenAt": 1796671182959,
       "playTime": {
-        "total": 3534894,
+        "total": 3534975,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
       "count": {
-        "all": 15231,
-        "rated": 12298,
+        "all": 15232,
+        "rated": 12299,
         "draw": 626,
         "loss": 5890,
-        "win": 8715,
+        "win": 8716,
         "bookmark": 26,
         "playing": 0,
         "import": 9,
@@ -149,7 +149,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1796634269990,
+    "lastUpdated": 1796683652175,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -218,7 +218,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1796634270168,
+    "lastUpdated": 1796683652291,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -296,7 +296,7 @@ const profiles = {
         "horde": {
           "games": 9,
           "rating": 1377,
-          "rd": 330,
+          "rd": 331,
           "prog": 0,
           "prov": true
         },
@@ -347,7 +347,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1796634270346,
+    "lastUpdated": 1796683652406,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -418,7 +418,7 @@ const profiles = {
         "puzzle": {
           "games": 62,
           "rating": 2133,
-          "rd": 232,
+          "rd": 233,
           "prog": 0,
           "prov": true
         },
@@ -456,7 +456,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1796634270535,
+    "lastUpdated": 1796683652518,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
