@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1796582368160,
+    "lastUpdated": 1796604057737,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -31,10 +31,10 @@ const profiles = {
           "prog": 45
         },
         "classical": {
-          "games": 337,
-          "rating": 1785,
-          "rd": 123,
-          "prog": -74,
+          "games": 338,
+          "rating": 1748,
+          "rd": 116,
+          "prog": -78,
           "prov": true
         },
         "correspondence": {
@@ -129,28 +129,27 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1796581928240,
+      "seenAt": 1796587259705,
       "playTime": {
-        "total": 3529109,
+        "total": 3534156,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
-      "playing": "https://lichess.org/o8QcrrS4/black",
       "count": {
-        "all": 15228,
-        "rated": 12297,
+        "all": 15229,
+        "rated": 12298,
         "draw": 626,
-        "loss": 5889,
+        "loss": 5890,
         "win": 8713,
         "bookmark": 26,
-        "playing": 1,
+        "playing": 0,
         "import": 9,
         "me": 0
       }
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1796582368462,
+    "lastUpdated": 1796604057850,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -219,7 +218,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1796582368582,
+    "lastUpdated": 1796604057959,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -348,7 +347,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1796582368695,
+    "lastUpdated": 1796604058076,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -457,7 +456,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1796582368806,
+    "lastUpdated": 1796604058188,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
