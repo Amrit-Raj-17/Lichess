@@ -1,7 +1,37 @@
 const data = {
   "Heal_Potion": {
-    "lastUpdated": 1796760269265,
+    "lastUpdated": 1796791534317,
     "games": [
+      {
+        "id": "1jJPUsD0",
+        "rating": 1806,
+        "ratingDiff": -23,
+        "result": "loss",
+        "rated": true,
+        "status": "timeout",
+        "color": "black",
+        "moves": "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 cxd4 exd4 Nc6 Nbd2 Bd6 Qe2 O-O Ne5 Re8 O-O Qa5 f4 Qb6 Ndf3 Bd7 Nxd7 Nxd7 Bxh7+",
+        "timestamp": 1796789572650,
+        "oppN": "DespuesDelFin",
+        "oppR": 1866,
+        "type": "classical",
+        "clock": "30+20"
+      },
+      {
+        "id": "5wLGT7NL",
+        "rating": 2040,
+        "ratingDiff": -6,
+        "result": "loss",
+        "rated": true,
+        "status": "outoftime",
+        "color": "black",
+        "moves": "Nf3 c5 d3 e6 Nbd2 d5 e4 dxe4 dxe4 Nf6 Be2 Nc6 c3 Be7 Qc2 O-O O-O b6 Re1 Bb7 a4 Qc7 h3 Rac8 Bf1 Rfd8 g3 Bf8 Bg2 e5 Nc4 Re8 Bg5 h6 Be3 Nh7 Rad1 Rcd8 h4 Nf6 Nfd2 Rd7 f3 Red8 Nf1 Rxd1 Rxd1 Rxd1 Qxd1 Qd8 Qc2 Qe7 Bf2 Qc7 Nfe3 Bc8 Kh2 Be6 Bh3 Bxh3 Kxh3 Qd7+ Kg2 Qe7 Nf5 Qd7 Nce3 a5 Qd1 Qxd1 Nxd1 Ne7 Nxe7+ Bxe7 Ne3 Nd7 Nf5 Bf6 h5 Nf8 b3 Ne6 c4 Nd4 Bxd4 exd4 Kf2 Bg5 Ke2 g6 Nd6 gxh5 Nc8 Bd8 Na7 Kf8 Nc6 Ke8 Ne5 Ke7 Nd3 Kd6 f4 h4 g4",
+        "timestamp": 1796786799137,
+        "oppN": "Yfrogglio",
+        "oppR": 2028,
+        "type": "bullet",
+        "clock": "1+0"
+      },
       {
         "id": "iXcHZgXy",
         "rating": 1935,
@@ -225768,7 +225798,7 @@ const data = {
     ]
   },
   "blitz_slayer": {
-    "lastUpdated": 1796760277361,
+    "lastUpdated": 1796791542380,
     "games": [
       {
         "id": "0YIA25Ey",
@@ -229057,7 +229087,7 @@ const data = {
     ]
   },
   "power_factor": {
-    "lastUpdated": 1796760289640,
+    "lastUpdated": 1796791550435,
     "games": [
       {
         "id": "vVvIWs3m",
@@ -255588,7 +255618,7 @@ const data = {
     ]
   },
   "satrit": {
-    "lastUpdated": 1796760297788,
+    "lastUpdated": 1796791558936,
     "games": [
       {
         "id": "tMK9TnsT",
@@ -293872,7 +293902,7 @@ const data = {
     ]
   },
   "penguin_d4c4": {
-    "lastUpdated": 1796760305893,
+    "lastUpdated": 1796791567016,
     "games": [
       {
         "id": "zWtVNgP0",
