@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1797006822122,
+    "lastUpdated": 1797064035250,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -148,7 +148,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1797006822235,
+    "lastUpdated": 1797064035419,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -156,7 +156,7 @@ const profiles = {
         "bullet": {
           "games": 133,
           "rating": 2007,
-          "rd": 161,
+          "rd": 162,
           "prog": 51,
           "prov": true
         },
@@ -217,7 +217,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1797006822344,
+    "lastUpdated": 1797064035728,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -281,7 +281,7 @@ const profiles = {
         "antichess": {
           "games": 10,
           "rating": 1439,
-          "rd": 256,
+          "rd": 257,
           "prog": 0,
           "prov": true
         },
@@ -346,7 +346,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1797006822487,
+    "lastUpdated": 1797064035891,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -455,7 +455,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1797006822598,
+    "lastUpdated": 1797064036061,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
@@ -463,7 +463,7 @@ const profiles = {
         "ultraBullet": {
           "games": 120,
           "rating": 1181,
-          "rd": 310,
+          "rd": 311,
           "prog": 26,
           "prov": true
         },
@@ -519,7 +519,7 @@ const profiles = {
         "threeCheck": {
           "games": 4,
           "rating": 1306,
-          "rd": 369,
+          "rd": 370,
           "prog": 0,
           "prov": true
         },
