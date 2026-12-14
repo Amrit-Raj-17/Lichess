@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1797169588326,
+    "lastUpdated": 1797223436174,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -27,7 +27,7 @@ const profiles = {
         "rapid": {
           "games": 639,
           "rating": 1926,
-          "rd": 68,
+          "rd": 69,
           "prog": 31
         },
         "classical": {
@@ -95,7 +95,7 @@ const profiles = {
         "crazyhouse": {
           "games": 11,
           "rating": 1453,
-          "rd": 254,
+          "rd": 255,
           "prog": 0,
           "prov": true
         },
@@ -148,7 +148,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1797169588523,
+    "lastUpdated": 1797223436292,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -163,7 +163,7 @@ const profiles = {
         "blitz": {
           "games": 67,
           "rating": 1917,
-          "rd": 198,
+          "rd": 199,
           "prog": -82,
           "prov": true
         },
@@ -217,7 +217,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1797169588707,
+    "lastUpdated": 1797223436417,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -346,7 +346,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1797169588905,
+    "lastUpdated": 1797223436534,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -455,7 +455,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1797169589098,
+    "lastUpdated": 1797223436656,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
@@ -512,7 +512,7 @@ const profiles = {
         "kingOfTheHill": {
           "games": 10,
           "rating": 1399,
-          "rd": 343,
+          "rd": 344,
           "prog": 0,
           "prov": true
         },
@@ -540,7 +540,7 @@ const profiles = {
         "horde": {
           "games": 5,
           "rating": 1531,
-          "rd": 364,
+          "rd": 365,
           "prog": 0,
           "prov": true
         },
