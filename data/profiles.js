@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1797558311525,
+    "lastUpdated": 1797578437031,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -88,7 +88,7 @@ const profiles = {
         "racingKings": {
           "games": 10,
           "rating": 1379,
-          "rd": 257,
+          "rd": 258,
           "prog": 0,
           "prov": true
         },
@@ -148,7 +148,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1797558311646,
+    "lastUpdated": 1797578437162,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -156,7 +156,7 @@ const profiles = {
         "bullet": {
           "games": 133,
           "rating": 2007,
-          "rd": 162,
+          "rd": 163,
           "prog": 51,
           "prov": true
         },
@@ -217,7 +217,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1797558311761,
+    "lastUpdated": 1797578437286,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -288,7 +288,7 @@ const profiles = {
         "atomic": {
           "games": 2,
           "rating": 1117,
-          "rd": 320,
+          "rd": 321,
           "prog": 0,
           "prov": true
         },
@@ -346,7 +346,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1797558311876,
+    "lastUpdated": 1797578437424,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -455,7 +455,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1797558311986,
+    "lastUpdated": 1797578437629,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
@@ -484,7 +484,7 @@ const profiles = {
         "rapid": {
           "games": 263,
           "rating": 1982,
-          "rd": 307,
+          "rd": 308,
           "prog": 111,
           "prov": true
         },
