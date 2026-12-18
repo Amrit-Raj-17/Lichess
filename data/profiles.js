@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1797603048020,
+    "lastUpdated": 1797619936567,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -13,10 +13,10 @@ const profiles = {
           "prov": true
         },
         "bullet": {
-          "games": 8275,
-          "rating": 2028,
+          "games": 8302,
+          "rating": 2072,
           "rd": 45,
-          "prog": -24
+          "prog": 17
         },
         "blitz": {
           "games": 2529,
@@ -128,18 +128,18 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1797593327916,
+      "seenAt": 1797611695762,
       "playTime": {
-        "total": 3561437,
+        "total": 3564441,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
       "count": {
-        "all": 15344,
-        "rated": 12408,
-        "draw": 627,
-        "loss": 5937,
-        "win": 8780,
+        "all": 15371,
+        "rated": 12435,
+        "draw": 630,
+        "loss": 5945,
+        "win": 8796,
         "bookmark": 26,
         "playing": 0,
         "import": 9,
@@ -148,7 +148,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1797603048143,
+    "lastUpdated": 1797619936689,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -217,7 +217,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1797603048257,
+    "lastUpdated": 1797619936798,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -346,7 +346,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1797603048380,
+    "lastUpdated": 1797619936904,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -455,7 +455,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1797603048498,
+    "lastUpdated": 1797619937010,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
