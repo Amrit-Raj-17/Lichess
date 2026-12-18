@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1797619936567,
+    "lastUpdated": 1797633628624,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -13,10 +13,10 @@ const profiles = {
           "prov": true
         },
         "bullet": {
-          "games": 8302,
-          "rating": 2072,
+          "games": 8303,
+          "rating": 2078,
           "rd": 45,
-          "prog": 17
+          "prog": 31
         },
         "blitz": {
           "games": 2529,
@@ -128,18 +128,18 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1797611695762,
+      "seenAt": 1797621183018,
       "playTime": {
-        "total": 3564441,
+        "total": 3564519,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
       "count": {
-        "all": 15371,
-        "rated": 12435,
+        "all": 15372,
+        "rated": 12436,
         "draw": 630,
         "loss": 5945,
-        "win": 8796,
+        "win": 8797,
         "bookmark": 26,
         "playing": 0,
         "import": 9,
@@ -148,7 +148,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1797619936689,
+    "lastUpdated": 1797633628804,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -217,7 +217,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1797619936798,
+    "lastUpdated": 1797633628984,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -346,7 +346,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1797619936904,
+    "lastUpdated": 1797633629157,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -455,7 +455,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1797619937010,
+    "lastUpdated": 1797633629345,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
