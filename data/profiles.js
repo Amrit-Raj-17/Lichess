@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1797578437031,
+    "lastUpdated": 1797603048020,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -13,21 +13,21 @@ const profiles = {
           "prov": true
         },
         "bullet": {
-          "games": 8267,
-          "rating": 2046,
+          "games": 8275,
+          "rating": 2028,
           "rd": 45,
-          "prog": -19
+          "prog": -24
         },
         "blitz": {
-          "games": 2528,
-          "rating": 1784,
-          "rd": 66,
-          "prog": 7
+          "games": 2529,
+          "rating": 1786,
+          "rd": 65,
+          "prog": -4
         },
         "rapid": {
           "games": 642,
           "rating": 1910,
-          "rd": 66,
+          "rd": 67,
           "prog": -40
         },
         "classical": {
@@ -128,18 +128,18 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1797540886231,
+      "seenAt": 1797593327916,
       "playTime": {
-        "total": 3560498,
+        "total": 3561437,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
       "count": {
-        "all": 15335,
-        "rated": 12399,
+        "all": 15344,
+        "rated": 12408,
         "draw": 627,
-        "loss": 5934,
-        "win": 8774,
+        "loss": 5937,
+        "win": 8780,
         "bookmark": 26,
         "playing": 0,
         "import": 9,
@@ -148,7 +148,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1797578437162,
+    "lastUpdated": 1797603048143,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -217,7 +217,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1797578437286,
+    "lastUpdated": 1797603048257,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -346,7 +346,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1797578437424,
+    "lastUpdated": 1797603048380,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -455,7 +455,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1797578437629,
+    "lastUpdated": 1797603048498,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
