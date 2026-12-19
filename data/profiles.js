@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1797712598020,
+    "lastUpdated": 1797723042827,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -67,7 +67,7 @@ const profiles = {
         "antichess": {
           "games": 21,
           "rating": 1008,
-          "rd": 237,
+          "rd": 238,
           "prog": -540,
           "prov": true
         },
@@ -148,7 +148,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1797712598172,
+    "lastUpdated": 1797723043003,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -217,7 +217,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1797712598320,
+    "lastUpdated": 1797723043176,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -346,7 +346,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1797712598527,
+    "lastUpdated": 1797723043355,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -455,7 +455,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1797712598664,
+    "lastUpdated": 1797723043549,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
