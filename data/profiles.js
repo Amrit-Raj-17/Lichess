@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1797777882287,
+    "lastUpdated": 1797792931727,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -13,10 +13,10 @@ const profiles = {
           "prov": true
         },
         "bullet": {
-          "games": 8319,
-          "rating": 2076,
+          "games": 8320,
+          "rating": 2083,
           "rd": 45,
-          "prog": -11
+          "prog": 2
         },
         "blitz": {
           "games": 2529,
@@ -128,18 +128,18 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1797773142772,
+      "seenAt": 1797782304835,
       "playTime": {
-        "total": 3568236,
+        "total": 3568392,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
       "count": {
-        "all": 15390,
-        "rated": 12454,
+        "all": 15391,
+        "rated": 12455,
         "draw": 632,
         "loss": 5952,
-        "win": 8806,
+        "win": 8807,
         "bookmark": 26,
         "playing": 0,
         "import": 9,
@@ -148,7 +148,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1797777882465,
+    "lastUpdated": 1797792931879,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -217,7 +217,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1797777882642,
+    "lastUpdated": 1797792932037,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -346,7 +346,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1797777882838,
+    "lastUpdated": 1797792932189,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -455,7 +455,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1797777883004,
+    "lastUpdated": 1797792932341,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
@@ -554,7 +554,7 @@ const profiles = {
         "crazyhouse": {
           "games": 8,
           "rating": 1455,
-          "rd": 349,
+          "rd": 350,
           "prog": 0,
           "prov": true
         },
