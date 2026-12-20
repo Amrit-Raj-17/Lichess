@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1797755170079,
+    "lastUpdated": 1797777882287,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -13,10 +13,10 @@ const profiles = {
           "prov": true
         },
         "bullet": {
-          "games": 8318,
-          "rating": 2081,
+          "games": 8319,
+          "rating": 2076,
           "rd": 45,
-          "prog": 0
+          "prog": -11
         },
         "blitz": {
           "games": 2529,
@@ -128,17 +128,17 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1797751326510,
+      "seenAt": 1797773142772,
       "playTime": {
-        "total": 3568120,
+        "total": 3568236,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
       "count": {
-        "all": 15389,
-        "rated": 12453,
+        "all": 15390,
+        "rated": 12454,
         "draw": 632,
-        "loss": 5951,
+        "loss": 5952,
         "win": 8806,
         "bookmark": 26,
         "playing": 0,
@@ -148,7 +148,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1797755170235,
+    "lastUpdated": 1797777882465,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -217,7 +217,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1797755170380,
+    "lastUpdated": 1797777882642,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -346,7 +346,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1797755170520,
+    "lastUpdated": 1797777882838,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -455,7 +455,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1797755170682,
+    "lastUpdated": 1797777883004,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
