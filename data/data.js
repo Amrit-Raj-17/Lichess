@@ -1,6 +1,6 @@
 const data = {
   "Heal_Potion": {
-    "lastUpdated": 1797872677761,
+    "lastUpdated": 1797895991886,
     "games": [
       {
         "id": "n6zHgqXY",
@@ -228000,7 +228000,7 @@ const data = {
     ]
   },
   "blitz_slayer": {
-    "lastUpdated": 1797872685912,
+    "lastUpdated": 1797895999944,
     "games": [
       {
         "id": "0YIA25Ey",
@@ -231289,7 +231289,7 @@ const data = {
     ]
   },
   "power_factor": {
-    "lastUpdated": 1797872694091,
+    "lastUpdated": 1797896008006,
     "games": [
       {
         "id": "vVvIWs3m",
@@ -257820,7 +257820,7 @@ const data = {
     ]
   },
   "satrit": {
-    "lastUpdated": 1797872702224,
+    "lastUpdated": 1797896016068,
     "games": [
       {
         "id": "tMK9TnsT",
@@ -296104,7 +296104,7 @@ const data = {
     ]
   },
   "penguin_d4c4": {
-    "lastUpdated": 1797872710429,
+    "lastUpdated": 1797896024170,
     "games": [
       {
         "id": "zWtVNgP0",
