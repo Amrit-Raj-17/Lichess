@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1797837813929,
+    "lastUpdated": 1797872710823,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -8,15 +8,15 @@ const profiles = {
         "ultraBullet": {
           "games": 364,
           "rating": 1417,
-          "rd": 136,
+          "rd": 137,
           "prog": -10,
           "prov": true
         },
         "bullet": {
-          "games": 8322,
-          "rating": 2071,
+          "games": 8324,
+          "rating": 2070,
           "rd": 45,
-          "prog": -10
+          "prog": -21
         },
         "blitz": {
           "games": 2530,
@@ -25,10 +25,10 @@ const profiles = {
           "prog": -3
         },
         "rapid": {
-          "games": 642,
-          "rating": 1910,
-          "rd": 68,
-          "prog": -40
+          "games": 643,
+          "rating": 1913,
+          "rd": 67,
+          "prog": -24
         },
         "classical": {
           "games": 343,
@@ -102,7 +102,7 @@ const profiles = {
         "puzzle": {
           "games": 260,
           "rating": 2420,
-          "rd": 145,
+          "rd": 146,
           "prog": 0,
           "prov": true
         },
@@ -128,18 +128,18 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1797837116157,
+      "seenAt": 1797869128998,
       "playTime": {
-        "total": 3568846,
+        "total": 3569928,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
       "count": {
-        "all": 15394,
-        "rated": 12458,
+        "all": 15397,
+        "rated": 12461,
         "draw": 632,
-        "loss": 5955,
-        "win": 8807,
+        "loss": 5956,
+        "win": 8809,
         "bookmark": 26,
         "playing": 0,
         "import": 9,
@@ -148,7 +148,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1797837814115,
+    "lastUpdated": 1797872711025,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -163,7 +163,7 @@ const profiles = {
         "blitz": {
           "games": 67,
           "rating": 1917,
-          "rd": 199,
+          "rd": 200,
           "prog": -82,
           "prov": true
         },
@@ -191,7 +191,7 @@ const profiles = {
         "puzzle": {
           "games": 5,
           "rating": 1987,
-          "rd": 263,
+          "rd": 264,
           "prog": 0,
           "prov": true
         }
@@ -217,7 +217,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1797837814306,
+    "lastUpdated": 1797872711197,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -346,7 +346,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1797837814508,
+    "lastUpdated": 1797872711388,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -455,7 +455,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1797837814972,
+    "lastUpdated": 1797872711565,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
