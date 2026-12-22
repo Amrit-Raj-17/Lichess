@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1797940033554,
+    "lastUpdated": 1797963679908,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -13,8 +13,8 @@ const profiles = {
           "prov": true
         },
         "bullet": {
-          "games": 8325,
-          "rating": 2064,
+          "games": 8328,
+          "rating": 2059,
           "rd": 45,
           "prog": -27
         },
@@ -128,18 +128,18 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1797937655004,
+      "seenAt": 1797946404895,
       "playTime": {
-        "total": 3570069,
+        "total": 3570479,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
       "count": {
-        "all": 15398,
-        "rated": 12462,
+        "all": 15401,
+        "rated": 12465,
         "draw": 632,
-        "loss": 5957,
-        "win": 8809,
+        "loss": 5959,
+        "win": 8810,
         "bookmark": 26,
         "playing": 0,
         "import": 9,
@@ -148,7 +148,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1797940033683,
+    "lastUpdated": 1797963680023,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -217,7 +217,7 @@ const profiles = {
     }
   },
   "power_factor": {
-    "lastUpdated": 1797940033802,
+    "lastUpdated": 1797963680143,
     "profile": {
       "id": "power_factor",
       "username": "power_factor",
@@ -346,7 +346,7 @@ const profiles = {
     }
   },
   "satrit": {
-    "lastUpdated": 1797940033942,
+    "lastUpdated": 1797963680254,
     "profile": {
       "id": "satrit",
       "username": "satrit",
@@ -455,7 +455,7 @@ const profiles = {
     }
   },
   "penguin_d4c4": {
-    "lastUpdated": 1797940034059,
+    "lastUpdated": 1797963680370,
     "profile": {
       "id": "penguin_d4c4",
       "username": "penguin_d4c4",
