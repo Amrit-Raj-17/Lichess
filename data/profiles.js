@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1798270762349,
+    "lastUpdated": 1798295430182,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -13,8 +13,8 @@ const profiles = {
           "prov": true
         },
         "bullet": {
-          "games": 8334,
-          "rating": 2037,
+          "games": 8335,
+          "rating": 2030,
           "rd": 46,
           "prog": -40
         },
@@ -27,7 +27,7 @@ const profiles = {
         "rapid": {
           "games": 645,
           "rating": 1923,
-          "rd": 67,
+          "rd": 68,
           "prog": 0
         },
         "classical": {
@@ -128,90 +128,22 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1798250095633,
+      "seenAt": 1798295310751,
       "playTime": {
-        "total": 3573436,
+        "total": 3573543,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
+      "playing": "https://lichess.org/uxxBcDED/white",
       "count": {
-        "all": 15411,
-        "rated": 12475,
+        "all": 15412,
+        "rated": 12476,
         "draw": 632,
-        "loss": 5964,
+        "loss": 5965,
         "win": 8815,
         "bookmark": 26,
-        "playing": 0,
+        "playing": 1,
         "import": 9,
-        "me": 0
-      }
-    }
-  },
-  "blitz_slayer": {
-    "lastUpdated": 1798270762529,
-    "profile": {
-      "id": "blitz_slayer",
-      "username": "blitz_slayer",
-      "perfs": {
-        "bullet": {
-          "games": 133,
-          "rating": 2007,
-          "rd": 164,
-          "prog": 51,
-          "prov": true
-        },
-        "blitz": {
-          "games": 67,
-          "rating": 1917,
-          "rd": 200,
-          "prog": -82,
-          "prov": true
-        },
-        "rapid": {
-          "games": 18,
-          "rating": 1960,
-          "rd": 205,
-          "prog": 25,
-          "prov": true
-        },
-        "classical": {
-          "games": 0,
-          "rating": 1500,
-          "rd": 500,
-          "prog": 0,
-          "prov": true
-        },
-        "correspondence": {
-          "games": 0,
-          "rating": 1500,
-          "rd": 500,
-          "prog": 0,
-          "prov": true
-        },
-        "puzzle": {
-          "games": 5,
-          "rating": 1987,
-          "rd": 264,
-          "prog": 0,
-          "prov": true
-        }
-      },
-      "createdAt": 1728622014682,
-      "seenAt": 1776530264897,
-      "playTime": {
-        "total": 45270,
-        "tv": 0
-      },
-      "url": "https://lichess.org/@/blitz_slayer",
-      "count": {
-        "all": 219,
-        "rated": 218,
-        "draw": 7,
-        "loss": 89,
-        "win": 123,
-        "bookmark": 0,
-        "playing": 0,
-        "import": 1,
         "me": 0
       }
     }
