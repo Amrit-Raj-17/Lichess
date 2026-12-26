@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1798248213868,
+    "lastUpdated": 1798270762349,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -19,10 +19,10 @@ const profiles = {
           "prog": -40
         },
         "blitz": {
-          "games": 2530,
-          "rating": 1774,
-          "rd": 67,
-          "prog": -3
+          "games": 2532,
+          "rating": 1797,
+          "rd": 65,
+          "prog": 14
         },
         "rapid": {
           "games": 645,
@@ -128,18 +128,18 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1798206764074,
+      "seenAt": 1798250095633,
       "playTime": {
-        "total": 3572795,
+        "total": 3573436,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
       "count": {
-        "all": 15409,
-        "rated": 12473,
+        "all": 15411,
+        "rated": 12475,
         "draw": 632,
         "loss": 5964,
-        "win": 8813,
+        "win": 8815,
         "bookmark": 26,
         "playing": 0,
         "import": 9,
@@ -148,7 +148,7 @@ const profiles = {
     }
   },
   "blitz_slayer": {
-    "lastUpdated": 1798248213982,
+    "lastUpdated": 1798270762529,
     "profile": {
       "id": "blitz_slayer",
       "username": "blitz_slayer",
@@ -212,244 +212,6 @@ const profiles = {
         "bookmark": 0,
         "playing": 0,
         "import": 1,
-        "me": 0
-      }
-    }
-  },
-  "power_factor": {
-    "lastUpdated": 1798248214090,
-    "profile": {
-      "id": "power_factor",
-      "username": "power_factor",
-      "perfs": {
-        "ultraBullet": {
-          "games": 34,
-          "rating": 1584,
-          "rd": 245,
-          "prog": 78,
-          "prov": true
-        },
-        "bullet": {
-          "games": 873,
-          "rating": 2044,
-          "rd": 163,
-          "prog": -21,
-          "prov": true
-        },
-        "blitz": {
-          "games": 193,
-          "rating": 1944,
-          "rd": 225,
-          "prog": -25,
-          "prov": true
-        },
-        "rapid": {
-          "games": 52,
-          "rating": 1946,
-          "rd": 234,
-          "prog": 84,
-          "prov": true
-        },
-        "classical": {
-          "games": 24,
-          "rating": 1631,
-          "rd": 252,
-          "prog": -18,
-          "prov": true
-        },
-        "correspondence": {
-          "games": 0,
-          "rating": 1500,
-          "rd": 500,
-          "prog": 0,
-          "prov": true
-        },
-        "chess960": {
-          "games": 5,
-          "rating": 1733,
-          "rd": 293,
-          "prog": 0,
-          "prov": true
-        },
-        "threeCheck": {
-          "games": 10,
-          "rating": 1185,
-          "rd": 286,
-          "prog": 0,
-          "prov": true
-        },
-        "antichess": {
-          "games": 10,
-          "rating": 1439,
-          "rd": 258,
-          "prog": 0,
-          "prov": true
-        },
-        "atomic": {
-          "games": 2,
-          "rating": 1117,
-          "rd": 321,
-          "prog": 0,
-          "prov": true
-        },
-        "horde": {
-          "games": 9,
-          "rating": 1377,
-          "rd": 332,
-          "prog": 0,
-          "prov": true
-        },
-        "racingKings": {
-          "games": 1,
-          "rating": 1287,
-          "rd": 371,
-          "prog": 0,
-          "prov": true
-        },
-        "crazyhouse": {
-          "games": 1,
-          "rating": 1788,
-          "rd": 372,
-          "prog": 0,
-          "prov": true
-        },
-        "puzzle": {
-          "games": 4,
-          "rating": 1965,
-          "rd": 322,
-          "prog": 0,
-          "prov": true
-        }
-      },
-      "flair": "symbols.heart-with-ribbon",
-      "createdAt": 1672220819461,
-      "profile": {
-        "bio": "Amrit Raj Thakur"
-      },
-      "seenAt": 1776527571215,
-      "playTime": {
-        "total": 329945,
-        "tv": 367
-      },
-      "url": "https://lichess.org/@/power_factor",
-      "count": {
-        "all": 1808,
-        "rated": 1216,
-        "draw": 79,
-        "loss": 721,
-        "win": 1008,
-        "bookmark": 3,
-        "playing": 0,
-        "import": 0,
-        "me": 0
-      }
-    }
-  },
-  "satrit": {
-    "lastUpdated": 1798248214210,
-    "profile": {
-      "id": "satrit",
-      "username": "satrit",
-      "perfs": {
-        "ultraBullet": {
-          "games": 21,
-          "rating": 1404,
-          "rd": 262,
-          "prog": 95,
-          "prov": true
-        },
-        "bullet": {
-          "games": 766,
-          "rating": 2066,
-          "rd": 147,
-          "prog": 51,
-          "prov": true
-        },
-        "blitz": {
-          "games": 414,
-          "rating": 1792,
-          "rd": 154,
-          "prog": -22,
-          "prov": true
-        },
-        "rapid": {
-          "games": 394,
-          "rating": 1670,
-          "rd": 204,
-          "prog": -24,
-          "prov": true
-        },
-        "classical": {
-          "games": 95,
-          "rating": 1742,
-          "rd": 233,
-          "prog": 2,
-          "prov": true
-        },
-        "correspondence": {
-          "games": 0,
-          "rating": 1500,
-          "rd": 500,
-          "prog": 0,
-          "prov": true
-        },
-        "chess960": {
-          "games": 1,
-          "rating": 1258,
-          "rd": 500,
-          "prog": 0,
-          "prov": true
-        },
-        "antichess": {
-          "games": 5,
-          "rating": 1193,
-          "rd": 383,
-          "prog": 0,
-          "prov": true
-        },
-        "racingKings": {
-          "games": 1,
-          "rating": 1177,
-          "rd": 491,
-          "prog": 0,
-          "prov": true
-        },
-        "puzzle": {
-          "games": 62,
-          "rating": 2133,
-          "rd": 233,
-          "prog": 0,
-          "prov": true
-        },
-        "storm": {
-          "runs": 1,
-          "score": 15
-        }
-      },
-      "flair": "symbols.pink-heart",
-      "createdAt": 1599285885264,
-      "profile": {
-        "flag": "IN",
-        "location": "Darbhanga, Bihar",
-        "bio": "Hello",
-        "realName": "Amrit Raj Thakur",
-        "links": "https://www.instagram.com/amrit.raj.17/"
-      },
-      "seenAt": 1776603475413,
-      "playTime": {
-        "total": 1057766,
-        "tv": 0
-      },
-      "url": "https://lichess.org/@/satrit",
-      "count": {
-        "all": 2613,
-        "rated": 1699,
-        "draw": 102,
-        "loss": 725,
-        "win": 1786,
-        "bookmark": 2,
-        "playing": 0,
-        "import": 0,
         "me": 0
       }
     }
