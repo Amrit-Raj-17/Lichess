@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1798295430182,
+    "lastUpdated": 1798311757176,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -8,15 +8,15 @@ const profiles = {
         "ultraBullet": {
           "games": 364,
           "rating": 1417,
-          "rd": 137,
+          "rd": 138,
           "prog": -10,
           "prov": true
         },
         "bullet": {
-          "games": 8335,
-          "rating": 2030,
-          "rd": 46,
-          "prog": -40
+          "games": 8339,
+          "rating": 2032,
+          "rd": 45,
+          "prog": -27
         },
         "blitz": {
           "games": 2532,
@@ -128,21 +128,20 @@ const profiles = {
         "realName": "Amrit Raj Thakur",
         "links": "https://amrit-raj-17.github.io/Lichess/\r\nwww.google.com"
       },
-      "seenAt": 1798295310751,
+      "seenAt": 1798300783085,
       "playTime": {
-        "total": 3573543,
+        "total": 3574075,
         "tv": 1595
       },
       "url": "https://lichess.org/@/Heal_Potion",
-      "playing": "https://lichess.org/uxxBcDED/white",
       "count": {
-        "all": 15412,
-        "rated": 12476,
+        "all": 15416,
+        "rated": 12480,
         "draw": 632,
-        "loss": 5965,
-        "win": 8815,
+        "loss": 5967,
+        "win": 8817,
         "bookmark": 26,
-        "playing": 1,
+        "playing": 0,
         "import": 9,
         "me": 0
       }
