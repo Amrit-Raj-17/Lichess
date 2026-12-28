@@ -1,7 +1,22 @@
 const data = {
   "Heal_Potion": {
-    "lastUpdated": 1798415150446,
+    "lastUpdated": 1798428443198,
     "games": [
+      {
+        "id": "ZY371vqJ",
+        "rating": 2059,
+        "ratingDiff": 4,
+        "result": "win",
+        "rated": true,
+        "status": "mate",
+        "color": "white",
+        "moves": "d4 d6 Nf3 Kd7 e3 b6 c4 c6 Nc3 Kc7 d5 Kb7 dxc6+ Nxc6 c5 Bd7 cxb6 axb6 Bb5 Nb8 Bxd7 Qxd7 Nd5 g6 Qb3 Qd8 Nd4 Bg7 Bd2 Bxd4 exd4 Nf6 Nxf6 exf6 O-O f5 d5 f6 Be3 Rf8 Rfc1 Na6 Rc6 Nc5 Bxc5 dxc5 Rxc5 Ra6 Rb5 Re8 h3 Re5 Rc1 Rxd5 Rxd5 Qe7 Rcd1 Kc7 Qc4+ Kb8 Rd8+ Ka7 R1d7+ Qxd7 Rxd7+ Kb8 Qc7+ Ka8 Qb7#",
+        "timestamp": 1798428116375,
+        "oppN": "ReverseRathole",
+        "oppR": 1955,
+        "type": "bullet",
+        "clock": "1+0"
+      },
       {
         "id": "OwYkBk7o",
         "rating": 2059,
@@ -228555,7 +228570,7 @@ const data = {
     ]
   },
   "blitz_slayer": {
-    "lastUpdated": 1798415158518,
+    "lastUpdated": 1798428483253,
     "games": [
       {
         "id": "0YIA25Ey",
@@ -231844,7 +231859,7 @@ const data = {
     ]
   },
   "power_factor": {
-    "lastUpdated": 1798415166582,
+    "lastUpdated": 1798428523305,
     "games": [
       {
         "id": "vVvIWs3m",
@@ -258375,7 +258390,7 @@ const data = {
     ]
   },
   "satrit": {
-    "lastUpdated": 1798415174647,
+    "lastUpdated": 1798428563344,
     "games": [
       {
         "id": "tMK9TnsT",
@@ -296659,7 +296674,7 @@ const data = {
     ]
   },
   "penguin_d4c4": {
-    "lastUpdated": 1798415182754,
+    "lastUpdated": 1798428603370,
     "games": [
       {
         "id": "zWtVNgP0",
