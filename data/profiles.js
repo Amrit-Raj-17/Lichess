@@ -1,6 +1,6 @@
 const profiles = {
   "Heal_Potion": {
-    "lastUpdated": 1798740539959,
+    "lastUpdated": 1798760054619,
     "profile": {
       "id": "heal_potion",
       "username": "Heal_Potion",
@@ -143,6 +143,75 @@ const profiles = {
         "bookmark": 26,
         "playing": 0,
         "import": 9,
+        "me": 0
+      }
+    }
+  },
+  "blitz_slayer": {
+    "lastUpdated": 1798760054722,
+    "profile": {
+      "id": "blitz_slayer",
+      "username": "blitz_slayer",
+      "perfs": {
+        "bullet": {
+          "games": 133,
+          "rating": 2007,
+          "rd": 165,
+          "prog": 51,
+          "prov": true
+        },
+        "blitz": {
+          "games": 67,
+          "rating": 1917,
+          "rd": 201,
+          "prog": -82,
+          "prov": true
+        },
+        "rapid": {
+          "games": 18,
+          "rating": 1960,
+          "rd": 206,
+          "prog": 25,
+          "prov": true
+        },
+        "classical": {
+          "games": 0,
+          "rating": 1500,
+          "rd": 500,
+          "prog": 0,
+          "prov": true
+        },
+        "correspondence": {
+          "games": 0,
+          "rating": 1500,
+          "rd": 500,
+          "prog": 0,
+          "prov": true
+        },
+        "puzzle": {
+          "games": 5,
+          "rating": 1987,
+          "rd": 265,
+          "prog": 0,
+          "prov": true
+        }
+      },
+      "createdAt": 1728622014682,
+      "seenAt": 1776530264897,
+      "playTime": {
+        "total": 45270,
+        "tv": 0
+      },
+      "url": "https://lichess.org/@/blitz_slayer",
+      "count": {
+        "all": 219,
+        "rated": 218,
+        "draw": 7,
+        "loss": 89,
+        "win": 123,
+        "bookmark": 0,
+        "playing": 0,
+        "import": 1,
         "me": 0
       }
     }
